@@ -11,7 +11,7 @@
       },
       "EnableForNewUsers": {
         "title": "Attiva MFA per i nuovi utenti per impostazione predefinita",
-        "description": "Attiva l'autenticazione a più fattori per ogni nuovo utente di questo negozio; l'utente può disattivarla nel profilo. Funziona solo nella modalità CustomerChoice. Gli utenti esistenti non sono interessati. La verifica dell'e-mail non deve essere attiva: il codice di accesso conferma l'e-mail. Un utente che sbaglia l'e-mail durante la registrazione non può accedere."
+        "description": "Attiva l'autenticazione a più fattori per ogni nuovo utente di questo negozio; l'utente può disattivarla nel profilo. Funziona solo nella modalità Customer choice. Gli utenti esistenti non sono interessati. La verifica dell'e-mail non deve essere attiva: il codice di accesso conferma l'e-mail. Un utente che sbaglia l'e-mail durante la registrazione non può accedere."
       }
     }
   },

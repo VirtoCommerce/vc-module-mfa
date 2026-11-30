@@ -11,7 +11,7 @@
       },
       "EnableForNewUsers": {
         "title": "Activer la MFA par défaut pour les nouveaux utilisateurs",
-        "description": "Active l'authentification multifacteur pour chaque nouvel utilisateur de cette boutique ; l'utilisateur peut la désactiver dans son profil. Ne fonctionne que dans le mode CustomerChoice. Les utilisateurs existants ne sont pas concernés. La vérification de l'e-mail n'a pas besoin d'être activée : le code de connexion confirme l'e-mail. Un utilisateur qui se trompe d'e-mail à l'inscription ne peut pas se connecter."
+        "description": "Active l'authentification multifacteur pour chaque nouvel utilisateur de cette boutique ; l'utilisateur peut la désactiver dans son profil. Ne fonctionne que dans le mode Customer choice. Les utilisateurs existants ne sont pas concernés. La vérification de l'e-mail n'a pas besoin d'être activée : le code de connexion confirme l'e-mail. Un utilisateur qui se trompe d'e-mail à l'inscription ne peut pas se connecter."
       }
     }
   },

@@ -11,7 +11,7 @@
       },
       "EnableForNewUsers": {
         "title": "Activar MFA para nuevos usuarios por defecto",
-        "description": "Activa la autenticación multifactor para cada nuevo usuario de esta tienda; el usuario puede desactivarla en el perfil. Solo funciona en el modo CustomerChoice. Los usuarios existentes no se ven afectados. No es necesario activar la verificación del correo: el código de inicio de sesión confirma el correo. Un usuario que se equivoque al escribir el correo en el registro no podrá iniciar sesión."
+        "description": "Activa la autenticación multifactor para cada nuevo usuario de esta tienda; el usuario puede desactivarla en el perfil. Solo funciona en el modo Customer choice. Los usuarios existentes no se ven afectados. No es necesario activar la verificación del correo: el código de inicio de sesión confirma el correo. Un usuario que se equivoque al escribir el correo en el registro no podrá iniciar sesión."
       }
     }
   },

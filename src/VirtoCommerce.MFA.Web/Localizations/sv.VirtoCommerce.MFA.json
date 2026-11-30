@@ -11,7 +11,7 @@
       },
       "EnableForNewUsers": {
         "title": "Aktivera MFA som standard för nya användare",
-        "description": "Aktiverar multifaktorautentisering för varje ny användare i den här butiken; användaren kan stänga av den i profilen. Fungerar bara i läget CustomerChoice. Befintliga användare påverkas inte. E-postverifiering behöver inte vara på: inloggningskoden bekräftar e-postadressen. En användare som skriver fel e-postadress vid registreringen kan inte logga in."
+        "description": "Aktiverar multifaktorautentisering för varje ny användare i den här butiken; användaren kan stänga av den i profilen. Fungerar bara i läget Customer choice. Befintliga användare påverkas inte. E-postverifiering behöver inte vara på: inloggningskoden bekräftar e-postadressen. En användare som skriver fel e-postadress vid registreringen kan inte logga in."
       }
     }
   },

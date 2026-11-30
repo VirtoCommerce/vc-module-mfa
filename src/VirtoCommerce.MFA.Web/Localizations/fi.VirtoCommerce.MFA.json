@@ -11,7 +11,7 @@
       },
       "EnableForNewUsers": {
         "title": "Ota MFA oletuksena käyttöön uusille käyttäjille",
-        "description": "Ottaa monivaiheisen tunnistautumisen käyttöön jokaiselle tämän myymälän uudelle käyttäjälle; käyttäjä voi poistaa sen käytöstä profiilissa. Toimii vain CustomerChoice-tilassa. Nykyisiin käyttäjiin tämä ei vaikuta. Sähköpostin vahvistuksen ei tarvitse olla päällä: kirjautumiskoodi vahvistaa sähköpostin. Käyttäjä, joka kirjoittaa sähköpostin väärin rekisteröityessään, ei voi kirjautua sisään."
+        "description": "Ottaa monivaiheisen tunnistautumisen käyttöön jokaiselle tämän myymälän uudelle käyttäjälle; käyttäjä voi poistaa sen käytöstä profiilissa. Toimii vain Customer choice-tilassa. Nykyisiin käyttäjiin tämä ei vaikuta. Sähköpostin vahvistuksen ei tarvitse olla päällä: kirjautumiskoodi vahvistaa sähköpostin. Käyttäjä, joka kirjoittaa sähköpostin väärin rekisteröityessään, ei voi kirjautua sisään."
       }
     }
   },

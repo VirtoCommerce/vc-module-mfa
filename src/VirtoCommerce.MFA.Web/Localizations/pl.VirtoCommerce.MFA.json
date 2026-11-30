@@ -11,7 +11,7 @@
       },
       "EnableForNewUsers": {
         "title": "Domyślnie włączaj MFA dla nowych użytkowników",
-        "description": "Włącza uwierzytelnianie wieloskładnikowe dla każdego nowego użytkownika tego sklepu; użytkownik może je wyłączyć w profilu. Działa tylko w trybie CustomerChoice. Istniejący użytkownicy nie są objęci. Weryfikacja e-mail nie musi być włączona: kod logowania potwierdza e-mail. Użytkownik, który pomyli się w adresie e-mail podczas rejestracji, nie zaloguje się."
+        "description": "Włącza uwierzytelnianie wieloskładnikowe dla każdego nowego użytkownika tego sklepu; użytkownik może je wyłączyć w profilu. Działa tylko w trybie Customer choice. Istniejący użytkownicy nie są objęci. Weryfikacja e-mail nie musi być włączona: kod logowania potwierdza e-mail. Użytkownik, który pomyli się w adresie e-mail podczas rejestracji, nie zaloguje się."
       }
     }
   },
