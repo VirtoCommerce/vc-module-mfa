@@ -14,6 +14,7 @@ using VirtoCommerce.MFA.Core;
 using VirtoCommerce.MFA.Core.Models;
 using VirtoCommerce.MFA.Core.Notifications;
 using VirtoCommerce.MFA.Core.Services;
+using VirtoCommerce.MFA.Data.Handlers;
 using VirtoCommerce.MFA.Data.OpenIddict;
 using VirtoCommerce.MFA.Data.Providers;
 using VirtoCommerce.MFA.Data.Services;
@@ -21,8 +22,10 @@ using VirtoCommerce.MFA.Xapi;
 using VirtoCommerce.MFA.Xapi.Authorization;
 using VirtoCommerce.NotificationsModule.Core.Services;
 using VirtoCommerce.NotificationsModule.TemplateLoader.FileSystem;
+using VirtoCommerce.Platform.Core.Events;
 using VirtoCommerce.Platform.Core.Modularity;
 using VirtoCommerce.Platform.Core.Security;
+using VirtoCommerce.Platform.Core.Security.Events;
 using VirtoCommerce.Platform.Core.Settings;
 using VirtoCommerce.Platform.Security.OpenIddict;
 using VirtoCommerce.StoreModule.Core.Model;
@@ -73,6 +76,7 @@ public class Module : IModule, IHasConfiguration, IHasModuleService
         serviceCollection.AddTransient<IMfaSelfService, MfaSelfService>();
         serviceCollection.AddTransient<IMfaStatusService, MfaStatusService>();
         serviceCollection.AddTransient<IMfaService, MfaService>();
+        serviceCollection.AddTransient<EnableMfaForNewUserEventHandler>();
         serviceCollection.AddTransient<IBackofficeMfaSignInService, BackofficeMfaSignInService>();
 
         serviceCollection.AddTransient<ITwoFactorPolicy, MfaTwoFactorPolicy>();
@@ -93,6 +97,8 @@ public class Module : IModule, IHasConfiguration, IHasModuleService
         var settingsRegistrar = serviceProvider.GetRequiredService<ISettingsRegistrar>();
         settingsRegistrar.RegisterSettings(ModuleConstants.Settings.AllSettings, ModuleInfo.Id);
         settingsRegistrar.RegisterSettingsForType(ModuleConstants.Settings.StoreSettings, nameof(Store));
+
+        appBuilder.RegisterEventHandler<UserChangedEvent, EnableMfaForNewUserEventHandler>();
 
         var permissionsRegistrar = serviceProvider.GetRequiredService<IPermissionsRegistrar>();
         permissionsRegistrar.RegisterPermissions(ModuleInfo.Id, "MFA", ModuleConstants.Security.Permissions.AllPermissions);
