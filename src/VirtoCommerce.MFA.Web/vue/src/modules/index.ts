@@ -1,5 +1,5 @@
 import { defineAppModule, registerExternalWidget, usePermissions } from "@vc-shell/framework";
-import { defineComponent, h, markRaw } from "vue";
+import { markRaw } from "vue";
 import * as blades from "./pages";
 import { locales } from "./locales";
 import MfaModeWidget from "./widgets/MfaModeWidget.vue";
@@ -11,7 +11,8 @@ function registerModeWidget(id: string, subjectType: MfaSubjectType, targetBlade
   registerExternalWidget({
     id,
     title: "mfa.widgets.mode.title",
-    component: markRaw(defineComponent({ name: id, setup: () => () => h(MfaModeWidget, { subjectType }) })),
+    component: markRaw(MfaModeWidget),
+    props: { subjectType },
     targetBlades: [targetBlade],
     isVisible: (blade) => !!blade?.param && usePermissions().hasAccess("mfa:read"),
   });
