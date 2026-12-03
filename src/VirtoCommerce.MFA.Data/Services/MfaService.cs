@@ -201,9 +201,22 @@ public class MfaService(
             return MfaResult.Fail(MfaOutcome.FailedAttemptNotRecorded, user, mfaProvider.Name);
         }
 
-        return await userManager.IsLockedOutAsync(user)
-            ? MfaResult.Fail(MfaOutcome.AccountLocked, user, mfaProvider.Name)
-            : MfaResult.Fail(MfaOutcome.InvalidCode, user, mfaProvider.Name);
+        if (await userManager.IsLockedOutAsync(user))
+        {
+            return MfaResult.Fail(MfaOutcome.AccountLocked, user, mfaProvider.Name);
+        }
+
+        // The last attempt is spent: report the limit and the wait now, not after one more code
+        var retryAfterSeconds = await codeAttemptLimiter.GetRetryAfterSecondsAsync(user.Id);
+        if (retryAfterSeconds == null)
+        {
+            return MfaResult.Fail(MfaOutcome.InvalidCode, user, mfaProvider.Name);
+        }
+
+        var result = MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, user, mfaProvider.Name);
+        result.RetryAfterSeconds = retryAfterSeconds;
+
+        return result;
     }
 
     protected virtual async Task<MfaResult> ValidateTicketAsync(TwoFactorTicket ticket)

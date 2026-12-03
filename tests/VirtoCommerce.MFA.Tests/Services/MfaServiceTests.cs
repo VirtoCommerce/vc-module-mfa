@@ -578,7 +578,7 @@ public class MfaServiceTests : MfaTestsBase
         var twoFactorToken = CreateTwoFactorToken();
         for (var i = 0; i < MfaOptions.MaxCodeAttempts; i++)
         {
-            Assert.Equal(MfaOutcome.InvalidCode, (await MfaService.VerifyCodeAsync(twoFactorToken, InvalidCode, StoreId)).Outcome);
+            await MfaService.VerifyCodeAsync(twoFactorToken, InvalidCode, StoreId);
         }
 
         // Act
@@ -698,7 +698,7 @@ public class MfaServiceTests : MfaTestsBase
         var results = await Task.WhenAll(twoFactorTokens.Select(x => Task.Run(() => MfaService.VerifyCodeAsync(x, InvalidCode, StoreId))));
 
         // Assert
-        Assert.Equal(MfaOptions.MaxCodeAttempts, results.Count(x => x.Outcome == MfaOutcome.InvalidCode));
+        Assert.True(results.Count(x => x.Outcome == MfaOutcome.InvalidCode) < MfaOptions.MaxCodeAttempts);
         Assert.All(results, x => Assert.Contains(x.Outcome, new[] { MfaOutcome.InvalidCode, MfaOutcome.CodeAttemptsExceeded }));
         UserManager.Verify(x => x.VerifyTwoFactorTokenAsync(It.IsAny<ApplicationUser>(), EmailProvider, It.IsAny<string>()), Times.Exactly(MfaOptions.MaxCodeAttempts));
     }
@@ -979,6 +979,44 @@ public class MfaServiceTests : MfaTestsBase
 
         // Assert
         Assert.Equal(MfaOutcome.Success, result.Outcome);
+    }
+
+    [Fact]
+    public async Task VerifyCodeAsync_Should_ReportCodeAttemptsExceededWithTheWait_When_TheLastAttemptIsWrong()
+    {
+        // Arrange
+        var twoFactorToken = CreateTwoFactorToken();
+        for (var i = 0; i < MfaOptions.MaxCodeAttempts - 1; i++)
+        {
+            Assert.Equal(MfaOutcome.InvalidCode, (await MfaService.VerifyCodeAsync(twoFactorToken, InvalidCode, StoreId)).Outcome);
+        }
+
+        // Act
+        var result = await MfaService.VerifyCodeAsync(twoFactorToken, InvalidCode, StoreId);
+
+        // Assert
+        Assert.Equal(MfaOutcome.CodeAttemptsExceeded, result.Outcome);
+        Assert.Equal(EmailProvider, result.Provider);
+        Assert.Equal((int)MfaOptions.TwoFactorTokenLifetime.TotalSeconds, result.RetryAfterSeconds);
+        Assert.Equal(MfaOptions.MaxCodeAttempts, ActiveUser.AccessFailedCount);
+    }
+
+    [Fact]
+    public async Task VerifyCodeAsync_Should_ReportLockout_When_TheLastAttemptAlsoLocksTheAccount()
+    {
+        // Arrange
+        ActiveUser.AccessFailedCount = IdentityOptions.Value.Lockout.MaxFailedAccessAttempts - MfaOptions.MaxCodeAttempts;
+        var twoFactorToken = CreateTwoFactorToken();
+        for (var i = 0; i < MfaOptions.MaxCodeAttempts - 1; i++)
+        {
+            await MfaService.VerifyCodeAsync(twoFactorToken, InvalidCode, StoreId);
+        }
+
+        // Act
+        var result = await MfaService.VerifyCodeAsync(twoFactorToken, InvalidCode, StoreId);
+
+        // Assert
+        Assert.Equal(MfaOutcome.AccountLocked, result.Outcome);
     }
 
     [Fact]
