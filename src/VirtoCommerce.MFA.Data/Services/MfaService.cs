@@ -259,16 +259,16 @@ public class MfaService(
         return result;
     }
 
-    public virtual async Task<bool> IsCodeExpiredAsync(ApplicationUser user, IMfaProvider mfaProvider)
+    public virtual Task<bool> IsCodeExpiredAsync(ApplicationUser user, IMfaProvider mfaProvider)
     {
         ArgumentNullException.ThrowIfNull(user);
         ArgumentNullException.ThrowIfNull(mfaProvider);
 
-        if (!mfaProvider.SendsCode)
-        {
-            return false;
-        }
+        return mfaProvider.SendsCode ? IsCodeStampExpiredAsync(user) : Task.FromResult(false);
+    }
 
+    protected virtual async Task<bool> IsCodeStampExpiredAsync(ApplicationUser user)
+    {
         var codeStamp = await userManager.GetAuthenticationTokenAsync(user,
             ModuleConstants.Security.CodeStampLoginProvider, ModuleConstants.Security.CodeStampName);
 

@@ -73,18 +73,10 @@ public class BackofficeMfaSignInService(
             return await FailAsync(MfaResult.Fail(MfaOutcome.ProviderNotAvailable, user, provider));
         }
 
-        // An expired code can't be accepted, so it is not checked and costs the user no attempt
-        if (await mfaService.IsCodeExpiredAsync(user, mfaProvider))
+        var refusal = await CheckCodeAttemptAsync(user, mfaProvider);
+        if (refusal != null)
         {
-            return await FailAsync(MfaResult.Fail(MfaOutcome.CodeExpired, user, mfaProvider.Name));
-        }
-
-        if (!await codeAttemptLimiter.TryConsumeAttemptAsync(user.Id))
-        {
-            var attemptsExceeded = MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, user, mfaProvider.Name);
-            attemptsExceeded.RetryAfterSeconds = await codeAttemptLimiter.GetRetryAfterSecondsAsync(user.Id);
-
-            return await FailAsync(attemptsExceeded);
+            return await FailAsync(refusal);
         }
 
         var signInResult = await signInManager.TwoFactorSignInAsync(mfaProvider.Name, code, rememberMe, rememberClient: false);
@@ -138,6 +130,29 @@ public class BackofficeMfaSignInService(
     protected virtual Task<bool> IsBackofficeAccessDeniedAsync(ApplicationUser user)
     {
         return UserManager.IsInRoleAsync(user, PlatformConstants.Security.SystemRoles.Customer);
+    }
+
+    /// <summary>
+    /// Refuses the code before it is checked: an expired code, or a wrong code limit already reached.
+    /// Otherwise counts the attempt and returns null.
+    /// </summary>
+    protected virtual async Task<MfaResult> CheckCodeAttemptAsync(ApplicationUser user, IMfaProvider mfaProvider)
+    {
+        // An expired code can't be accepted, so it is not checked and costs the user no attempt
+        if (await mfaService.IsCodeExpiredAsync(user, mfaProvider))
+        {
+            return MfaResult.Fail(MfaOutcome.CodeExpired, user, mfaProvider.Name);
+        }
+
+        if (!await codeAttemptLimiter.TryConsumeAttemptAsync(user.Id))
+        {
+            var attemptsExceeded = MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, user, mfaProvider.Name);
+            attemptsExceeded.RetryAfterSeconds = await codeAttemptLimiter.GetRetryAfterSecondsAsync(user.Id);
+
+            return attemptsExceeded;
+        }
+
+        return null;
     }
 
     protected virtual async Task<MfaResult> FailAsync(MfaResult result)
