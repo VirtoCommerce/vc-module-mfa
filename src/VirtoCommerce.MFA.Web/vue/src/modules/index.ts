@@ -10,7 +10,7 @@ import type { MfaSubjectType } from "./api";
 function registerModeWidget(id: string, subjectType: MfaSubjectType, targetBlade: string) {
   registerExternalWidget({
     id,
-    title: "Multi-factor authentication",
+    title: "mfa.widgets.mode.title",
     component: markRaw(defineComponent({ name: id, setup: () => () => h(MfaModeWidget, { subjectType }) })),
     targetBlades: [targetBlade],
     isVisible: (blade) => !!blade?.param && usePermissions().hasAccess("mfa:read"),
