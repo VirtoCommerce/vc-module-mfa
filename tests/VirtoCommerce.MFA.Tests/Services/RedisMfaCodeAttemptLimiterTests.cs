@@ -87,6 +87,40 @@ public class RedisMfaCodeAttemptLimiterTests
     }
 
     [Fact]
+    public async Task GetRetryAfterSecondsAsync_Should_ReportTheWaitUntilTheWindowEnds_OnAnotherPlatformInstance()
+    {
+        // Arrange
+        var firstInstance = CreateLimiter();
+        var secondInstance = CreateLimiter();
+        for (var i = 0; i < MaxCodeAttempts; i++)
+        {
+            await firstInstance.TryConsumeAttemptAsync(UserId);
+        }
+
+        _timeProvider.Advance(TimeSpan.FromMinutes(2));
+
+        // Act
+        var seconds = await secondInstance.GetRetryAfterSecondsAsync(UserId);
+
+        // Assert
+        Assert.Equal((int)(Window - TimeSpan.FromMinutes(2)).TotalSeconds, seconds);
+    }
+
+    [Fact]
+    public async Task GetRetryAfterSecondsAsync_Should_ReportNothing_While_AttemptsAreLeft()
+    {
+        // Arrange
+        var limiter = CreateLimiter();
+        await limiter.TryConsumeAttemptAsync(UserId);
+
+        // Act
+        var seconds = await limiter.GetRetryAfterSecondsAsync(UserId);
+
+        // Assert
+        Assert.Null(seconds);
+    }
+
+    [Fact]
     public async Task ResetAsync_Should_AllowAttempts_OnAnotherPlatformInstance()
     {
         // Arrange
