@@ -10,4 +10,9 @@ public class MfaSignInEmailNotification : EmailNotification
     }
 
     public string Code { get; set; }
+
+    /// <summary>
+    /// The code lifetime in whole minutes; empty when it is shorter than a minute.
+    /// </summary>
+    public int? ExpiresInMinutes { get; set; }
 }

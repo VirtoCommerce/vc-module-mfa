@@ -42,6 +42,12 @@ public class MfaErrorDescriber(TimeProvider timeProvider)
         Description = "The code is invalid or has expired.",
     };
 
+    public virtual IdentityError CodeExpired() => new()
+    {
+        Code = "code_expired",
+        Description = "The code has expired. Request a new one.",
+    };
+
     public virtual IdentityError CodeAttemptsExceeded() => new()
     {
         Code = "code_attempts_exceeded",
@@ -65,6 +71,7 @@ public class MfaErrorDescriber(TimeProvider timeProvider)
             MfaOutcome.Success => null,
             MfaOutcome.InvalidTwoFactorToken or MfaOutcome.FailedAttemptNotRecorded => InvalidTwoFactorToken(),
             MfaOutcome.InvalidCode => InvalidCode(),
+            MfaOutcome.CodeExpired => CodeExpired(),
             MfaOutcome.CodeAttemptsExceeded => CodeAttemptsExceeded(),
             MfaOutcome.AccountLocked => GetLockoutError(user),
             MfaOutcome.LockoutDisabled => LockoutDisabled(),
@@ -91,6 +98,7 @@ public class MfaErrorDescriber(TimeProvider timeProvider)
             MfaOutcome.FailedAttemptNotRecorded => ModuleConstants.Security.FailureReason.FailedAttemptNotRecorded,
             MfaOutcome.AcceptedCodeNotRecorded => ModuleConstants.Security.FailureReason.AcceptedCodeNotRecorded,
             MfaOutcome.InvalidCode => ModuleConstants.Security.FailureReason.InvalidCode,
+            MfaOutcome.CodeExpired => ModuleConstants.Security.FailureReason.CodeExpired,
             MfaOutcome.AccountLocked => SignInFailureReason.LockedOut,
             MfaOutcome.LockoutDisabled => ModuleConstants.Security.FailureReason.LockoutDisabled,
             MfaOutcome.ProviderNotAvailable => ModuleConstants.Security.FailureReason.ProviderNotAvailable,
@@ -119,11 +127,17 @@ public class MfaErrorDescriber(TimeProvider timeProvider)
         return (int)Math.Clamp(seconds, 0, int.MaxValue);
     }
 
+    /// <summary>
+    /// How long until the user may sign in again: the account lockout, or the wait after the wrong code limit.
+    /// </summary>
     public virtual int? GetLockoutSecondsRemaining(MfaResult result, bool reportLockout)
     {
-        return result.Outcome == MfaOutcome.AccountLocked && !IsLockoutHidden(result, reportLockout)
-            ? GetLockoutSecondsRemaining(result.User)
-            : null;
+        return result.Outcome switch
+        {
+            MfaOutcome.AccountLocked when !IsLockoutHidden(result, reportLockout) => GetLockoutSecondsRemaining(result.User),
+            MfaOutcome.CodeAttemptsExceeded => result.RetryAfterSeconds,
+            _ => null,
+        };
     }
 
     public virtual TokenResponse ToTokenResponse(IdentityError error, string errorType = Errors.InvalidGrant, int? lockoutSecondsRemaining = null)

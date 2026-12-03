@@ -117,9 +117,15 @@ public class MfaService(
             return MfaResult.Fail(MfaOutcome.ProviderNotAvailable, user, ticket.Provider);
         }
 
+        // An expired code can't be accepted, so it is not checked and costs the user no attempt
+        if (await IsCodeExpiredAsync(user, mfaProvider))
+        {
+            return MfaResult.Fail(MfaOutcome.CodeExpired, user, mfaProvider.Name);
+        }
+
         if (!await codeAttemptLimiter.TryConsumeAttemptAsync(user.Id))
         {
-            return MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, user, mfaProvider.Name);
+            return await FailCodeAttemptsExceededAsync(user, mfaProvider.Name);
         }
 
         if (!await userManager.VerifyTwoFactorTokenAsync(user, mfaProvider.Name, code))
@@ -173,7 +179,7 @@ public class MfaService(
 
         if (!await codeAttemptLimiter.HasAttemptsLeftAsync(user.Id))
         {
-            return MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, user);
+            return await FailCodeAttemptsExceededAsync(user);
         }
 
         return MfaResult.Succeed(user);
@@ -221,10 +227,36 @@ public class MfaService(
         }
 
         var result = await ValidateUserAsync(user);
+        if (result.Outcome != MfaOutcome.Success)
+        {
+            result.Provider = ticket.Provider;
+        }
 
-        return result.Outcome == MfaOutcome.Success
-            ? result
-            : MfaResult.Fail(result.Outcome, user, ticket.Provider);
+        return result;
+    }
+
+    protected virtual async Task<MfaResult> FailCodeAttemptsExceededAsync(ApplicationUser user, string provider = null)
+    {
+        var result = MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, user, provider);
+        result.RetryAfterSeconds = await codeAttemptLimiter.GetRetryAfterSecondsAsync(user.Id);
+
+        return result;
+    }
+
+    public virtual async Task<bool> IsCodeExpiredAsync(ApplicationUser user, IMfaProvider mfaProvider)
+    {
+        ArgumentNullException.ThrowIfNull(user);
+        ArgumentNullException.ThrowIfNull(mfaProvider);
+
+        if (!mfaProvider.SendsCode)
+        {
+            return false;
+        }
+
+        var codeStamp = await userManager.GetAuthenticationTokenAsync(user,
+            ModuleConstants.Security.CodeStampLoginProvider, ModuleConstants.Security.CodeStampName);
+
+        return MfaCodeStamp.IsExpired(codeStamp, timeProvider.GetUtcNow(), options.Value.CodeLifetime);
     }
 
     protected virtual bool IsTicketExpired(TwoFactorTicket ticket)
@@ -307,7 +339,7 @@ public class MfaService(
         try
         {
             var result = await userManager.SetAuthenticationTokenAsync(user,
-                ModuleConstants.Security.CodeStampLoginProvider, ModuleConstants.Security.CodeStampName, Guid.NewGuid().ToString("N"));
+                ModuleConstants.Security.CodeStampLoginProvider, ModuleConstants.Security.CodeStampName, MfaCodeStamp.Create(timeProvider.GetUtcNow()));
 
             return result.Succeeded;
         }

@@ -1,10 +1,14 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 using Moq;
 using VirtoCommerce.MFA.Core;
+using VirtoCommerce.MFA.Core.Models;
 using VirtoCommerce.MFA.Data.Providers;
+using VirtoCommerce.MFA.Data.Services;
 using VirtoCommerce.Platform.Core.Security;
 using Xunit;
 
@@ -19,10 +23,14 @@ public class MfaEmailTokenProviderTests
     private readonly ApplicationUser _user = new() { Id = "user-1", Email = "john.smith@acme.com", SecurityStamp = "security-stamp" };
     private readonly Dictionary<string, string> _codeStamps = [];
     private readonly Mock<UserManager<ApplicationUser>> _userManager;
-    private readonly MfaEmailTokenProvider _provider = new();
+    private readonly MfaOptions _options = new();
+    private readonly TestTimeProvider _timeProvider = new();
+    private readonly MfaEmailTokenProvider _provider;
 
     public MfaEmailTokenProviderTests()
     {
+        _provider = new MfaEmailTokenProvider(Options.Create(_options), _timeProvider);
+
         _userManager = new Mock<UserManager<ApplicationUser>>(Mock.Of<IUserStore<ApplicationUser>>(), null, null, null, null, null, null, null, null);
 
         _userManager
@@ -59,6 +67,36 @@ public class MfaEmailTokenProviderTests
         _codeStamps[_user.Id] = "first-stamp";
         var code = await _provider.GenerateAsync(TwoFactorPurpose, _userManager.Object, _user);
         _codeStamps[_user.Id] = "second-stamp";
+
+        // Act
+        var isValid = await _provider.ValidateAsync(TwoFactorPurpose, code, _userManager.Object, _user);
+
+        // Assert
+        Assert.False(isValid);
+    }
+
+    [Fact]
+    public async Task ValidateAsync_Should_AcceptTheCode_When_ItsLifetimeHasNotPassed()
+    {
+        // Arrange
+        _codeStamps[_user.Id] = MfaCodeStamp.Create(_timeProvider.GetUtcNow());
+        var code = await _provider.GenerateAsync(TwoFactorPurpose, _userManager.Object, _user);
+        _timeProvider.Advance(_options.CodeLifetime - TimeSpan.FromSeconds(1));
+
+        // Act
+        var isValid = await _provider.ValidateAsync(TwoFactorPurpose, code, _userManager.Object, _user);
+
+        // Assert
+        Assert.True(isValid);
+    }
+
+    [Fact]
+    public async Task ValidateAsync_Should_RejectTheCode_When_ItsLifetimeHasPassed()
+    {
+        // Arrange
+        _codeStamps[_user.Id] = MfaCodeStamp.Create(_timeProvider.GetUtcNow());
+        var code = await _provider.GenerateAsync(TwoFactorPurpose, _userManager.Object, _user);
+        _timeProvider.Advance(_options.CodeLifetime);
 
         // Act
         var isValid = await _provider.ValidateAsync(TwoFactorPurpose, code, _userManager.Object, _user);

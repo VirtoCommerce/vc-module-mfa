@@ -55,6 +55,22 @@ public class MfaCodeAttemptLimiter(
         }
     }
 
+    public virtual Task<int?> GetRetryAfterSecondsAsync(string userId)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(userId);
+
+        lock (_lock)
+        {
+            var window = GetWindow(userId);
+            if (window == null || window.Attempts < options.Value.MaxCodeAttempts)
+            {
+                return Task.FromResult<int?>(null);
+            }
+
+            return Task.FromResult<int?>((int)Math.Ceiling((window.EndsAt - timeProvider.GetUtcNow()).TotalSeconds));
+        }
+    }
+
     public virtual Task ResetAsync(string userId)
     {
         ArgumentException.ThrowIfNullOrEmpty(userId);

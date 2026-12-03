@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Moq;
+using VirtoCommerce.MFA.Core;
 using VirtoCommerce.MFA.Core.Models;
 using VirtoCommerce.MFA.Core.Notifications;
 using VirtoCommerce.MFA.Core.Services;
@@ -899,5 +900,125 @@ public class MfaServiceTests : MfaTestsBase
         // Assert
         Assert.Equal(MfaOutcome.Success, result.Outcome);
         NotificationSender.Verify(x => x.ScheduleSendNotificationAsync(It.IsAny<Notification>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ChallengeAsync_Should_TellTheCodeLifetimeOfFiveMinutesInTheEmail()
+    {
+        // Act
+        await MfaService.ChallengeAsync(ActiveUser, StoreId);
+
+        // Assert
+        NotificationSender.Verify(x => x.ScheduleSendNotificationAsync(It.Is<Notification>(n =>
+            ((MfaSignInEmailNotification)n).ExpiresInMinutes == 5)), Times.Once);
+    }
+
+    [Fact]
+    public async Task VerifyCodeAsync_Should_ReportCodeExpiredWithoutCheckingOrCountingIt_When_TheCodeLifetimeHasPassed()
+    {
+        // Arrange
+        var challenge = await MfaService.ChallengeAsync(ActiveUser, StoreId);
+        TimeProvider.Advance(MfaOptions.CodeLifetime);
+
+        // Act
+        var result = await MfaService.VerifyCodeAsync(challenge.TwoFactorToken, CurrentCode(ActiveUser), StoreId);
+
+        // Assert
+        Assert.Equal(MfaOutcome.CodeExpired, result.Outcome);
+        Assert.Equal(ActiveUserId, result.User.Id);
+        Assert.Equal(EmailProvider, result.Provider);
+        Assert.Equal(0, ActiveUser.AccessFailedCount);
+        UserManager.Verify(x => x.VerifyTwoFactorTokenAsync(It.IsAny<ApplicationUser>(), EmailProvider, It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task VerifyCodeAsync_Should_Succeed_When_TheCodeIsEnteredJustBeforeItsLifetimeEnds()
+    {
+        // Arrange
+        var challenge = await MfaService.ChallengeAsync(ActiveUser, StoreId);
+        TimeProvider.Advance(MfaOptions.CodeLifetime - TimeSpan.FromSeconds(1));
+
+        // Act
+        var result = await MfaService.VerifyCodeAsync(challenge.TwoFactorToken, CurrentCode(ActiveUser), StoreId);
+
+        // Assert
+        Assert.Equal(MfaOutcome.Success, result.Outcome);
+    }
+
+    [Fact]
+    public async Task VerifyCodeAsync_Should_KeepTheAttemptsForTheNextCode_When_TheCodeExpired()
+    {
+        // Arrange
+        var challenge = await MfaService.ChallengeAsync(ActiveUser, StoreId);
+        TimeProvider.Advance(MfaOptions.CodeLifetime);
+        for (var i = 0; i < MfaOptions.MaxCodeAttempts; i++)
+        {
+            Assert.Equal(MfaOutcome.CodeExpired, (await MfaService.VerifyCodeAsync(challenge.TwoFactorToken, InvalidCode, StoreId)).Outcome);
+        }
+
+        var resent = await MfaService.ResendCodeAsync(challenge.TwoFactorToken);
+
+        // Act
+        var result = await MfaService.VerifyCodeAsync(resent.TwoFactorToken, CurrentCode(ActiveUser), StoreId);
+
+        // Assert
+        Assert.Equal(MfaOutcome.Success, result.Outcome);
+    }
+
+    [Fact]
+    public async Task VerifyCodeAsync_Should_AcceptTheCode_When_ItWasSentBeforeTheCodeLifetimeExisted()
+    {
+        // Arrange
+        await UserManager.Object.SetAuthenticationTokenAsync(ActiveUser,
+            ModuleConstants.Security.CodeStampLoginProvider, ModuleConstants.Security.CodeStampName, Guid.NewGuid().ToString("N"));
+        TimeProvider.Advance(MfaOptions.CodeLifetime);
+        var twoFactorToken = CreateTwoFactorToken();
+
+        // Act
+        var result = await MfaService.VerifyCodeAsync(twoFactorToken, CurrentCode(ActiveUser), StoreId);
+
+        // Assert
+        Assert.Equal(MfaOutcome.Success, result.Outcome);
+    }
+
+    [Fact]
+    public async Task VerifyCodeAsync_Should_ReportTheWaitUntilTheWrongCodeWindowEnds_When_TheWrongCodeLimitIsReached()
+    {
+        // Arrange
+        var twoFactorToken = CreateTwoFactorToken();
+        for (var i = 0; i < MfaOptions.MaxCodeAttempts; i++)
+        {
+            await MfaService.VerifyCodeAsync(twoFactorToken, InvalidCode, StoreId);
+        }
+
+        var elapsed = TimeSpan.FromMinutes(2);
+        TimeProvider.Advance(elapsed);
+
+        // Act
+        var result = await MfaService.VerifyCodeAsync(twoFactorToken, ValidCode, StoreId);
+
+        // Assert
+        Assert.Equal(MfaOutcome.CodeAttemptsExceeded, result.Outcome);
+        Assert.Equal((int)(MfaOptions.TwoFactorTokenLifetime - elapsed).TotalSeconds, result.RetryAfterSeconds);
+    }
+
+    [Fact]
+    public async Task ChallengeAsync_Should_ReportTheWaitUntilTheWrongCodeWindowEnds_When_TheWrongCodeLimitIsReached()
+    {
+        // Arrange
+        for (var i = 0; i < MfaOptions.MaxCodeAttempts; i++)
+        {
+            await MfaService.VerifyCodeAsync(CreateTwoFactorToken(), InvalidCode, StoreId);
+        }
+
+        var elapsed = TimeSpan.FromMinutes(2);
+        TimeProvider.Advance(elapsed);
+
+        // Act
+        var result = await MfaService.ChallengeAsync(ActiveUser, StoreId);
+
+        // Assert
+        Assert.Equal(MfaOutcome.CodeAttemptsExceeded, result.Outcome);
+        Assert.Equal((int)(MfaOptions.TwoFactorTokenLifetime - elapsed).TotalSeconds, result.RetryAfterSeconds);
     }
 }
