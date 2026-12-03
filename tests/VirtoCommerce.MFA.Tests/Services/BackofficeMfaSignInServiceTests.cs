@@ -347,6 +347,25 @@ public class BackofficeMfaSignInServiceTests : MfaTestsBase
     }
 
     [Fact]
+    public async Task SignInAsync_Should_ReportCodeAttemptsExceededWithTheWait_When_TheLastAttemptIsWrong()
+    {
+        // Arrange
+        TwoFactorAuthenticationUser = BackofficeUser;
+        for (var i = 0; i < MfaOptions.MaxCodeAttempts - 1; i++)
+        {
+            Assert.Equal(MfaOutcome.InvalidCode, (await _service.SignInAsync(InvalidCode)).Outcome);
+        }
+
+        // Act
+        var result = await _service.SignInAsync(InvalidCode);
+
+        // Assert
+        Assert.Equal(MfaOutcome.CodeAttemptsExceeded, result.Outcome);
+        Assert.Equal((int)MfaOptions.TwoFactorTokenLifetime.TotalSeconds, result.RetryAfterSeconds);
+        VerifySignInAttempt(succeeded: false, ModuleConstants.Security.FailureReason.CodeAttemptsExceeded);
+    }
+
+    [Fact]
     public async Task SignInAsync_Should_ReportTheWaitUntilTheWrongCodeWindowEnds_When_TheWrongCodeLimitIsReached()
     {
         // Arrange
