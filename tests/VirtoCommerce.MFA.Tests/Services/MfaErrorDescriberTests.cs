@@ -14,6 +14,7 @@ public class MfaErrorDescriberTests : MfaTestsBase
     [InlineData(MfaOutcome.FailedAttemptNotRecorded, "invalid_two_factor_token")]
     [InlineData(MfaOutcome.CodeAttemptsExceeded, "code_attempts_exceeded")]
     [InlineData(MfaOutcome.InvalidCode, "invalid_code")]
+    [InlineData(MfaOutcome.CodeExpired, "code_expired")]
     [InlineData(MfaOutcome.AcceptedCodeNotRecorded, "login_failed")]
     [InlineData(MfaOutcome.AccountLocked, "user_is_temporary_locked_out")]
     [InlineData(MfaOutcome.LockoutDisabled, "lockout_disabled")]
@@ -37,6 +38,7 @@ public class MfaErrorDescriberTests : MfaTestsBase
     [InlineData(MfaOutcome.AcceptedCodeNotRecorded, ModuleConstants.Security.FailureReason.AcceptedCodeNotRecorded)]
     [InlineData(MfaOutcome.CodeAttemptsExceeded, ModuleConstants.Security.FailureReason.CodeAttemptsExceeded)]
     [InlineData(MfaOutcome.InvalidCode, ModuleConstants.Security.FailureReason.InvalidCode)]
+    [InlineData(MfaOutcome.CodeExpired, ModuleConstants.Security.FailureReason.CodeExpired)]
     [InlineData(MfaOutcome.AccountLocked, SignInFailureReason.LockedOut)]
     [InlineData(MfaOutcome.LockoutDisabled, ModuleConstants.Security.FailureReason.LockoutDisabled)]
     [InlineData(MfaOutcome.ProviderNotAvailable, ModuleConstants.Security.FailureReason.ProviderNotAvailable)]
@@ -66,5 +68,22 @@ public class MfaErrorDescriberTests : MfaTestsBase
         // Assert
         Assert.Equal(expectedCode, response.Code);
         Assert.Equal(expectedSeconds, response.LockoutSecondsRemaining);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ToTokenResponse_Should_ReportTheWaitBeforeTheNextCode_When_TheWrongCodeLimitIsReached(bool reportLockout)
+    {
+        // Arrange
+        var result = MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, ActiveUser);
+        result.RetryAfterSeconds = 480;
+
+        // Act
+        var response = ErrorDescriber.ToTokenResponse(result, reportLockout, ErrorDescriber.InvalidCode());
+
+        // Assert
+        Assert.Equal("code_attempts_exceeded", response.Code);
+        Assert.Equal(480, response.LockoutSecondsRemaining);
     }
 }

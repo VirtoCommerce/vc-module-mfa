@@ -24,6 +24,7 @@
       "code-resent": "Koden har skickats igen.",
       "errors": {
         "invalid_code": "Koden är ogiltig. Kontrollera den och försök igen.",
+        "code_expired": "Koden har gått ut. Begär en ny kod.",
         "invalid_two_factor_token": "Din inloggningssession har gått ut. Logga in igen.",
         "code_attempts_exceeded": "För många felaktiga koder. Vänta några minuter och logga in igen.",
         "user_is_locked_out": "Ditt konto har låsts. Kontakta administratören.",

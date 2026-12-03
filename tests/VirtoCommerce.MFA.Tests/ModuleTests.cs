@@ -92,6 +92,8 @@ public class ModuleTests
     [InlineData("MultiFactorAuthentication:CodeResendInterval", "00:00:00")]
     [InlineData("MultiFactorAuthentication:CodeResendInterval", "00:10:00")]
     [InlineData("MultiFactorAuthentication:MaxCodeAttempts", "0")]
+    [InlineData("MultiFactorAuthentication:CodeLifetime", "00:00:00")]
+    [InlineData("MultiFactorAuthentication:CodeLifetime", "00:06:01")]
     public void Initialize_Should_RejectInvalidOptions(string key, string value)
     {
         // Arrange

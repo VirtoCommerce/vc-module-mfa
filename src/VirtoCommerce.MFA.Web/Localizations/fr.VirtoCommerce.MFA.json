@@ -24,6 +24,7 @@
       "code-resent": "Code renvoyé.",
       "errors": {
         "invalid_code": "Ce code n'est pas valide. Vérifiez-le et réessayez.",
+        "code_expired": "Ce code a expiré. Demandez un nouveau code.",
         "invalid_two_factor_token": "Votre session de connexion a expiré. Connectez-vous à nouveau.",
         "code_attempts_exceeded": "Trop de codes incorrects. Patientez quelques minutes, puis reconnectez-vous.",
         "user_is_locked_out": "Votre compte a été verrouillé. Contactez votre administrateur.",

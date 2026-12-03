@@ -73,9 +73,18 @@ public class BackofficeMfaSignInService(
             return await FailAsync(MfaResult.Fail(MfaOutcome.ProviderNotAvailable, user, provider));
         }
 
+        // An expired code can't be accepted, so it is not checked and costs the user no attempt
+        if (await mfaService.IsCodeExpiredAsync(user, mfaProvider))
+        {
+            return await FailAsync(MfaResult.Fail(MfaOutcome.CodeExpired, user, mfaProvider.Name));
+        }
+
         if (!await codeAttemptLimiter.TryConsumeAttemptAsync(user.Id))
         {
-            return await FailAsync(MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, user, mfaProvider.Name));
+            var attemptsExceeded = MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, user, mfaProvider.Name);
+            attemptsExceeded.RetryAfterSeconds = await codeAttemptLimiter.GetRetryAfterSecondsAsync(user.Id);
+
+            return await FailAsync(attemptsExceeded);
         }
 
         var signInResult = await signInManager.TwoFactorSignInAsync(mfaProvider.Name, code, rememberMe, rememberClient: false);
