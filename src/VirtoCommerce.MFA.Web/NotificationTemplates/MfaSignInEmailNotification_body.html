@@ -1,1 +1,1 @@
-Your sign-in code is <strong>{{ code }}</strong>. It expires shortly, so use it right away. If you did not try to sign in, change your password.
+Your sign-in code is <strong>{{ code }}</strong>. {% if expires_in_minutes %}It expires in {{ expires_in_minutes }} {% if expires_in_minutes == 1 %}minute{% else %}minutes{% endif %}{% else %}It expires shortly{% endif %}, so use it right away. If you did not try to sign in, change your password.

@@ -28,6 +28,7 @@
       "code-resent": "Koden er sendt på nytt.",
       "errors": {
         "invalid_code": "Koden er ugyldig. Kontroller den og prøv igjen.",
+        "code_expired": "Denne koden er utløpt. Be om en ny kode.",
         "invalid_two_factor_token": "Påloggingsøkten er utløpt. Logg på igjen.",
         "code_attempts_exceeded": "For mange feil koder. Vent noen minutter og logg på igjen.",
         "user_is_locked_out": "Kontoen din er låst. Kontakt administratoren.",

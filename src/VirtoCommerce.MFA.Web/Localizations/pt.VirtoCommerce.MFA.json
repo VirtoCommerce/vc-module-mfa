@@ -28,6 +28,7 @@
       "code-resent": "Código reenviado.",
       "errors": {
         "invalid_code": "O código é inválido. Verifique-o e tente novamente.",
+        "code_expired": "Este código expirou. Solicite um novo código.",
         "invalid_two_factor_token": "Sua sessão de login expirou. Faça login novamente.",
         "code_attempts_exceeded": "Muitos códigos incorretos. Aguarde alguns minutos e faça login novamente.",
         "user_is_locked_out": "Sua conta foi bloqueada. Entre em contato com o administrador.",

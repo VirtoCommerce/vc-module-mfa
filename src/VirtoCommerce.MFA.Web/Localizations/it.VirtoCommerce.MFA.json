@@ -28,6 +28,7 @@
       "code-resent": "Codice inviato di nuovo.",
       "errors": {
         "invalid_code": "Il codice non è valido. Controllalo e riprova.",
+        "code_expired": "Questo codice è scaduto. Richiedi un nuovo codice.",
         "invalid_two_factor_token": "La sessione di accesso è scaduta. Accedi di nuovo.",
         "code_attempts_exceeded": "Troppi codici errati. Attendi qualche minuto e accedi di nuovo.",
         "user_is_locked_out": "Il tuo account è stato bloccato. Contatta l'amministratore.",
