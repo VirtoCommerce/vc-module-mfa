@@ -8,6 +8,10 @@
       "StoreMode": {
         "title": "Flerfaktorautentisering",
         "description": "Om en passordpålogging i denne butikken krever en engangskode sendt på e-post i tillegg til passordet. Use global setting: følg den globale innstillingen for flerfaktorautentisering. Enabled: påkrevd for alle brukere. Disabled: ikke påkrevd for butikkens egne kunder; Backoffice-kontoer og brukere i andre butikker følger den globale innstillingen. Admin managed: påkrevd bare for brukere og organisasjoner som en administrator har satt til Required i Backoffice; kundene kan ikke endre det. Customer choice: kundene slår den på eller av for seg selv, og organisasjonsansvarlige med tillatelsen \"xapi:my_organization:mfa:manage\" for hele organisasjonen; av som standard; en Required satt av en administrator kan ikke slås av. Pålogging i Backoffice følger bare den globale innstillingen."
+      },
+      "EnableForNewUsers": {
+        "title": "Aktiver MFA som standard for nye brukere",
+        "description": "Slår på flerfaktorautentisering for hver ny bruker i denne butikken; brukeren kan slå den av i profilen. Fungerer bare i modusen Customer choice. Eksisterende brukere påvirkes ikke. E-postverifisering trenger ikke være på: påloggingskoden bekrefter e-posten. En bruker som skriver feil e-post ved registrering, kan ikke logge på."
       }
     }
   },

@@ -110,6 +110,14 @@ public static class ModuleConstants
                 AllowedValues = [StoreModes.UseGlobalSetting, StoreModes.Enabled, StoreModes.Disabled, StoreModes.AdminManaged, StoreModes.CustomerChoice],
             };
 
+            public static readonly SettingDescriptor EnableForNewUsers = new()
+            {
+                Name = "MultiFactorAuthentication.EnableForNewUsers",
+                GroupName = "Store|Security",
+                ValueType = SettingValueType.Boolean,
+                DefaultValue = false,
+            };
+
             public static readonly SettingDescriptor UserMode = new()
             {
                 Name = "MultiFactorAuthentication.UserMode",
@@ -136,6 +144,7 @@ public static class ModuleConstants
             get
             {
                 yield return General.StoreMode;
+                yield return General.EnableForNewUsers;
             }
         }
 
@@ -145,6 +154,7 @@ public static class ModuleConstants
             {
                 yield return General.MfaEnabled;
                 yield return General.StoreMode;
+                yield return General.EnableForNewUsers;
                 yield return General.UserMode;
                 yield return General.OrganizationMode;
             }

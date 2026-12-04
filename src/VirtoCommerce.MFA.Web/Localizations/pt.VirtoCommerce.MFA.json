@@ -8,6 +8,10 @@
       "StoreMode": {
         "title": "Autenticação multifator",
         "description": "Indica se um login com senha nesta loja precisa, além da senha, de um código de uso único enviado por e-mail. Use global setting: segue a configuração global de autenticação multifator. Enabled: obrigatório para todos os usuários. Disabled: não obrigatório para os clientes da própria loja; as contas do Backoffice e os usuários de outras lojas seguem a configuração global. Admin managed: obrigatório apenas para os usuários e organizações que um administrador definiu como Required no Backoffice; os clientes não podem alterá-lo. Customer choice: os clientes ativam ou desativam para si mesmos, e os mantenedores da organização com a permissão \"xapi:my_organization:mfa:manage\" para toda a organização; desativado por padrão; um Required definido por um administrador não pode ser desativado. O login no Backoffice segue apenas a configuração global."
+      },
+      "EnableForNewUsers": {
+        "title": "Ativar MFA por padrão para novos usuários",
+        "description": "Ativa a autenticação multifator para cada novo usuário desta loja; o usuário pode desativá-la no perfil. Funciona apenas no modo Customer choice. Os usuários existentes não são afetados. A verificação de e-mail não precisa estar ativada: o código de login confirma o e-mail. Um usuário que errar o e-mail no registro não consegue entrar."
       }
     }
   },
