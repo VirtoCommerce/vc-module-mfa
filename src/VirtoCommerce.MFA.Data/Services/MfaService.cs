@@ -117,7 +117,6 @@ public class MfaService(
             return MfaResult.Fail(MfaOutcome.ProviderNotAvailable, user, ticket.Provider);
         }
 
-        // An expired code can't be accepted, so it is not checked and costs the user no attempt
         if (await IsCodeExpiredAsync(user, mfaProvider))
         {
             return MfaResult.Fail(MfaOutcome.CodeExpired, user, mfaProvider.Name);
@@ -206,7 +205,6 @@ public class MfaService(
             return MfaResult.Fail(MfaOutcome.AccountLocked, user, mfaProvider.Name);
         }
 
-        // The last attempt is spent: report the limit and the wait now, not after one more code
         var retryAfterSeconds = await codeAttemptLimiter.GetRetryAfterSecondsAsync(user.Id);
         if (retryAfterSeconds == null)
         {

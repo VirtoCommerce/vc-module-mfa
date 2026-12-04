@@ -73,7 +73,7 @@ public class MfaErrorDescriberTests : MfaTestsBase
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
-    public void ToTokenResponse_Should_ReportTheWaitBeforeTheNextCode_When_TheWrongCodeLimitIsReached(bool reportLockout)
+    public void ToTokenResponse_Should_ReportWaitBeforeNextCode_When_WrongCodeLimitIsReached(bool reportLockout)
     {
         // Arrange
         var result = MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, ActiveUser);
