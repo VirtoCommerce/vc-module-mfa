@@ -8,6 +8,10 @@
       "StoreMode": {
         "title": "Autenticazione a più fattori",
         "description": "Indica se un accesso con password a questo negozio richiede, oltre alla password, un codice monouso inviato via e-mail. Use global setting: segue l'impostazione globale dell'autenticazione a più fattori. Enabled: richiesto per ogni utente. Disabled: non richiesto. Admin managed: richiesto solo per gli utenti e le organizzazioni che un amministratore ha impostato su Required nel Backoffice; i clienti non possono modificarlo. Customer choice: i clienti la attivano o disattivano per sé stessi, e i responsabili dell'organizzazione con l'autorizzazione \"xapi:my_organization:mfa:manage\" per l'intera organizzazione; disattivata per impostazione predefinita; un Required impostato da un amministratore non può essere disattivato. L'accesso al Backoffice segue solo l'impostazione globale."
+      },
+      "EnableForNewUsers": {
+        "title": "Attiva MFA per i nuovi utenti per impostazione predefinita",
+        "description": "Attiva l'autenticazione a più fattori per ogni nuovo utente di questo negozio; l'utente può disattivarla nel profilo. Funziona solo nella modalità Customer choice. Gli utenti esistenti non sono interessati. La verifica dell'e-mail non deve essere attiva: il codice di accesso conferma l'e-mail. Un utente che sbaglia l'e-mail durante la registrazione non può accedere."
       }
     }
   },
