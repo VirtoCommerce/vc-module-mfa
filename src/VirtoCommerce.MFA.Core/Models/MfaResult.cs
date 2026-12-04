@@ -18,6 +18,11 @@ public class MfaResult
 
     public int? ResendSecondsRemaining { get; set; }
 
+    /// <summary>
+    /// How long the user waits before a code is accepted again, when the wrong code limit is reached.
+    /// </summary>
+    public int? RetryAfterSeconds { get; set; }
+
     public static MfaResult Succeed(ApplicationUser user, string provider = null, IList<MfaProviderInfo> providers = null)
     {
         var result = AbstractTypeFactory<MfaResult>.TryCreateInstance();

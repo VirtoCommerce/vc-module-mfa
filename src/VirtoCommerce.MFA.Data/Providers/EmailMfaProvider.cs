@@ -1,8 +1,11 @@
+using System;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using VirtoCommerce.CustomerModule.Core.Model;
 using VirtoCommerce.CustomerModule.Core.Services;
+using VirtoCommerce.MFA.Core.Models;
 using VirtoCommerce.MFA.Core.Notifications;
 using VirtoCommerce.MFA.Core.Services;
 using VirtoCommerce.NotificationsModule.Core.Extensions;
@@ -17,11 +20,22 @@ public class EmailMfaProvider(
     IMemberService memberService,
     INotificationSearchService notificationSearchService,
     INotificationSender notificationSender,
-    ILogger<EmailMfaProvider> logger)
+    ILogger<EmailMfaProvider> logger,
+    IOptions<MfaOptions> options)
     : IMfaProvider
 {
     private const int MinLengthToShowFirstCharacter = 2;
     private const int MinLengthToShowLastCharacter = 3;
+
+    [Obsolete("Use the constructor with the MFA options, otherwise the email tells the default code lifetime.")]
+    public EmailMfaProvider(
+        IMemberService memberService,
+        INotificationSearchService notificationSearchService,
+        INotificationSender notificationSender,
+        ILogger<EmailMfaProvider> logger)
+        : this(memberService, notificationSearchService, notificationSender, logger, Options.Create(new MfaOptions()))
+    {
+    }
 
     public virtual string Name => TokenOptions.DefaultEmailProvider;
 
@@ -58,6 +72,7 @@ public class EmailMfaProvider(
 
         notification.To = user.Email;
         notification.Code = code;
+        notification.ExpiresInMinutes = GetExpiresInMinutes();
         notification.LanguageCode = await GetLanguageAsync(store, user);
         notification.From = GetSender(store) ?? notification.From;
 
@@ -80,6 +95,13 @@ public class EmailMfaProvider(
         };
 
         return memberLanguage ?? store?.DefaultLanguage;
+    }
+
+    protected virtual int? GetExpiresInMinutes()
+    {
+        var minutes = (int)options.Value.CodeLifetime.TotalMinutes;
+
+        return minutes > 0 ? minutes : null;
     }
 
     protected virtual string GetSender(Store store)

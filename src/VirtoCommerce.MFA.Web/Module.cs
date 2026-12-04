@@ -47,6 +47,7 @@ public class Module : IModule, IHasConfiguration, IHasModuleService
             .Validate(x => x.TwoFactorTokenLifetime > TimeSpan.Zero, "MultiFactorAuthentication:TwoFactorTokenLifetime must be positive.")
             .Validate(x => x.CodeResendInterval > TimeSpan.Zero && x.CodeResendInterval < x.TwoFactorTokenLifetime, "MultiFactorAuthentication:CodeResendInterval must be positive and shorter than TwoFactorTokenLifetime.")
             .Validate(x => x.MaxCodeAttempts > 0, "MultiFactorAuthentication:MaxCodeAttempts must be positive.")
+            .Validate(x => x.CodeLifetime > TimeSpan.Zero && x.CodeLifetime <= MfaOptions.MaxCodeLifetime, "MultiFactorAuthentication:CodeLifetime must be positive and at most 6 minutes.")
             .ValidateOnStart();
 
         serviceCollection.AddOptions<CookieAuthenticationOptions>(IdentityConstants.TwoFactorUserIdScheme)
