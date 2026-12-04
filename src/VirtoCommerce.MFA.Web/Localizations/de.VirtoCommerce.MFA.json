@@ -8,6 +8,10 @@
       "StoreMode": {
         "title": "Multi-Faktor-Authentifizierung",
         "description": "Ob bei der Anmeldung mit Passwort in diesem Shop zusätzlich ein per E-Mail gesendeter Einmalcode erforderlich ist. Use global setting: der globalen Einstellung für die Multi-Faktor-Authentifizierung folgen. Enabled: für jeden Benutzer erforderlich. Disabled: für die eigenen Kunden des Shops nicht erforderlich; Backoffice-Konten und Benutzer anderer Shops folgen der globalen Einstellung. Admin managed: nur für Benutzer und Organisationen erforderlich, die ein Administrator im Backoffice auf Required gesetzt hat; Kunden können dies nicht ändern. Customer choice: Kunden aktivieren oder deaktivieren sie für sich selbst, Organisationsverwalter mit der Berechtigung \"xapi:my_organization:mfa:manage\" für die gesamte Organisation; standardmäßig deaktiviert; ein vom Administrator gesetztes Required kann nicht deaktiviert werden. Die Anmeldung im Backoffice folgt nur der globalen Einstellung."
+      },
+      "EnableForNewUsers": {
+        "title": "MFA für neue Benutzer standardmäßig aktivieren",
+        "description": "Multi-Faktor-Authentifizierung für jeden neuen Benutzer dieses Shops einschalten; der Benutzer kann sie im Profil ausschalten. Funktioniert nur im Modus Customer choice. Bestehende Benutzer sind nicht betroffen. Die E-Mail-Verifizierung muss nicht aktiv sein: Der Anmeldecode bestätigt die E-Mail. Ein Benutzer, der sich bei der Registrierung in der E-Mail vertippt, kann sich nicht anmelden."
       }
     }
   },
