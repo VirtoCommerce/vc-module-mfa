@@ -11,7 +11,7 @@ public static class MfaCodeStamp
 {
     private const char Separator = '.';
 
-    private static readonly long _maxUnixTimeMilliseconds = DateTimeOffset.MaxValue.ToUnixTimeMilliseconds();
+    private static readonly long MaxUnixTimeMilliseconds = DateTimeOffset.MaxValue.ToUnixTimeMilliseconds();
 
     public static string Create(DateTimeOffset issuedAt)
     {
@@ -34,7 +34,7 @@ public static class MfaCodeStamp
         var separatorIndex = codeStamp?.IndexOf(Separator) ?? -1;
         if (separatorIndex < 1 ||
             !long.TryParse(codeStamp.AsSpan(0, separatorIndex), NumberStyles.None, CultureInfo.InvariantCulture, out var milliseconds) ||
-            milliseconds > _maxUnixTimeMilliseconds)
+            milliseconds > MaxUnixTimeMilliseconds)
         {
             return null;
         }

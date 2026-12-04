@@ -138,7 +138,6 @@ public class BackofficeMfaSignInService(
     /// </summary>
     protected virtual async Task<MfaResult> CheckCodeAttemptAsync(ApplicationUser user, IMfaProvider mfaProvider)
     {
-        // An expired code can't be accepted, so it is not checked and costs the user no attempt
         if (await mfaService.IsCodeExpiredAsync(user, mfaProvider))
         {
             return MfaResult.Fail(MfaOutcome.CodeExpired, user, mfaProvider.Name);

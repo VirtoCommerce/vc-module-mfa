@@ -967,7 +967,7 @@ public class MfaServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task ChallengeAsync_Should_TellTheCodeLifetimeOfFiveMinutesInTheEmail()
+    public async Task ChallengeAsync_Should_TellCodeLifetimeOfFiveMinutesInEmail()
     {
         // Act
         await MfaService.ChallengeAsync(ActiveUser, StoreId);
@@ -978,7 +978,7 @@ public class MfaServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task VerifyCodeAsync_Should_ReportCodeExpiredWithoutCheckingOrCountingIt_When_TheCodeLifetimeHasPassed()
+    public async Task VerifyCodeAsync_Should_ReportCodeExpiredWithoutCheckingOrCountingIt_When_CodeLifetimeHasPassed()
     {
         // Arrange
         var challenge = await MfaService.ChallengeAsync(ActiveUser, StoreId);
@@ -996,7 +996,7 @@ public class MfaServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task VerifyCodeAsync_Should_Succeed_When_TheCodeIsEnteredJustBeforeItsLifetimeEnds()
+    public async Task VerifyCodeAsync_Should_Succeed_When_CodeIsEnteredJustBeforeLifetimeEnds()
     {
         // Arrange
         var challenge = await MfaService.ChallengeAsync(ActiveUser, StoreId);
@@ -1010,7 +1010,7 @@ public class MfaServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task VerifyCodeAsync_Should_KeepTheAttemptsForTheNextCode_When_TheCodeExpired()
+    public async Task VerifyCodeAsync_Should_KeepAttemptsForNextCode_When_CodeExpired()
     {
         // Arrange
         var challenge = await MfaService.ChallengeAsync(ActiveUser, StoreId);
@@ -1030,7 +1030,7 @@ public class MfaServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task VerifyCodeAsync_Should_AcceptTheCode_When_ItWasSentBeforeTheCodeLifetimeExisted()
+    public async Task VerifyCodeAsync_Should_AcceptCode_When_SentBeforeCodeLifetimeExisted()
     {
         // Arrange
         await UserManager.Object.SetAuthenticationTokenAsync(ActiveUser,
@@ -1046,7 +1046,7 @@ public class MfaServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task VerifyCodeAsync_Should_ReportCodeAttemptsExceededWithTheWait_When_TheLastAttemptIsWrong()
+    public async Task VerifyCodeAsync_Should_ReportCodeAttemptsExceededWithWait_When_LastAttemptIsWrong()
     {
         // Arrange
         var twoFactorToken = CreateTwoFactorToken();
@@ -1066,7 +1066,7 @@ public class MfaServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task VerifyCodeAsync_Should_ReportLockout_When_TheLastAttemptAlsoLocksTheAccount()
+    public async Task VerifyCodeAsync_Should_ReportLockout_When_LastAttemptAlsoLocksAccount()
     {
         // Arrange
         ActiveUser.AccessFailedCount = IdentityOptions.Value.Lockout.MaxFailedAccessAttempts - MfaOptions.MaxCodeAttempts;
@@ -1084,7 +1084,7 @@ public class MfaServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task VerifyCodeAsync_Should_ReportTheWaitUntilTheWrongCodeWindowEnds_When_TheWrongCodeLimitIsReached()
+    public async Task VerifyCodeAsync_Should_ReportWaitUntilWrongCodeWindowEnds_When_WrongCodeLimitIsReached()
     {
         // Arrange
         var twoFactorToken = CreateTwoFactorToken();
@@ -1105,7 +1105,7 @@ public class MfaServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task ChallengeAsync_Should_ReportTheWaitUntilTheWrongCodeWindowEnds_When_TheWrongCodeLimitIsReached()
+    public async Task ChallengeAsync_Should_ReportWaitUntilWrongCodeWindowEnds_When_WrongCodeLimitIsReached()
     {
         // Arrange
         for (var i = 0; i < MfaOptions.MaxCodeAttempts; i++)

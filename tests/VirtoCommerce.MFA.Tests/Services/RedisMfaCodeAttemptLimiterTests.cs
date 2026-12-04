@@ -87,7 +87,7 @@ public class RedisMfaCodeAttemptLimiterTests
     }
 
     [Fact]
-    public async Task GetRetryAfterSecondsAsync_Should_ReportTheWaitUntilTheWindowEnds_OnAnotherPlatformInstance()
+    public async Task GetRetryAfterSecondsAsync_Should_ReportWaitUntilWindowEnds_OnAnotherPlatformInstance()
     {
         // Arrange
         var firstInstance = CreateLimiter();

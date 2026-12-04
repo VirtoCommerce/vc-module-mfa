@@ -93,7 +93,7 @@ public class MfaEmailTokenProviderTests
     }
 
     [Fact]
-    public async Task ValidateAsync_Should_AcceptTheCode_When_ItsLifetimeHasNotPassed()
+    public async Task ValidateAsync_Should_AcceptCode_When_LifetimeHasNotPassed()
     {
         // Arrange
         _codeStamps[_user.Id] = MfaCodeStamp.Create(_timeProvider.GetUtcNow());
@@ -108,7 +108,7 @@ public class MfaEmailTokenProviderTests
     }
 
     [Fact]
-    public async Task ValidateAsync_Should_RejectTheCode_When_ItsLifetimeHasPassed()
+    public async Task ValidateAsync_Should_RejectCode_When_LifetimeHasPassed()
     {
         // Arrange
         _codeStamps[_user.Id] = MfaCodeStamp.Create(_timeProvider.GetUtcNow());

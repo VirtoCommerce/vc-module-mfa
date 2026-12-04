@@ -324,7 +324,7 @@ public class BackofficeMfaSignInServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task SignInAsync_Should_ReportCodeExpiredWithoutCheckingOrCountingIt_When_TheCodeLifetimeHasPassed()
+    public async Task SignInAsync_Should_ReportCodeExpiredWithoutCheckingOrCountingIt_When_CodeLifetimeHasPassed()
     {
         // Arrange
         TwoFactorAuthenticationUser = BackofficeUser;
@@ -347,7 +347,7 @@ public class BackofficeMfaSignInServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task SignInAsync_Should_ReportCodeAttemptsExceededWithTheWait_When_TheLastAttemptIsWrong()
+    public async Task SignInAsync_Should_ReportCodeAttemptsExceededWithWait_When_LastAttemptIsWrong()
     {
         // Arrange
         TwoFactorAuthenticationUser = BackofficeUser;
@@ -366,7 +366,7 @@ public class BackofficeMfaSignInServiceTests : MfaTestsBase
     }
 
     [Fact]
-    public async Task SignInAsync_Should_ReportTheWaitUntilTheWrongCodeWindowEnds_When_TheWrongCodeLimitIsReached()
+    public async Task SignInAsync_Should_ReportWaitUntilWrongCodeWindowEnds_When_WrongCodeLimitIsReached()
     {
         // Arrange
         TwoFactorAuthenticationUser = BackofficeUser;
