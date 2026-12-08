@@ -9,9 +9,13 @@
         "title": "Multifaktorautentisering",
         "description": "Om en lösenordsinloggning i den här butiken kräver en engångskod via e-post utöver lösenordet. Use global setting: följ den globala inställningen för multifaktorautentisering. Enabled: obligatorisk för alla användare. Disabled: inte obligatorisk. Admin managed: obligatorisk bara för de användare och organisationer som en administratör har satt till Required i Backoffice; kunderna kan inte ändra det. Customer choice: kunderna aktiverar eller inaktiverar den för sig själva, och organisationsansvariga med behörigheten \"xapi:my_organization:mfa:manage\" för hela organisationen; inaktiverad som standard; en Required som en administratör har satt kan inte inaktiveras. Inloggning i Backoffice följer bara den globala inställningen."
       },
-      "EnableForNewUsers": {
-        "title": "Aktivera MFA som standard för nya användare",
-        "description": "Aktiverar multifaktorautentisering för varje ny användare i den här butiken; användaren kan stänga av den i profilen. Fungerar bara i läget Customer choice. Befintliga användare påverkas inte. E-postverifiering behöver inte vara på: inloggningskoden bekräftar e-postadressen. En användare som skriver fel e-postadress vid registreringen kan inte logga in."
+      "NewUserMode": {
+        "title": "Standardläge för MFA för nya användare",
+        "description": "Läget för multifaktorautentisering som varje ny användare får, om inte användarens butik anger ett eget; användare som skapas utan butik får det också. Off: inget läge anges. Enabled: i en butik med Customer choice anger användaren koden vid inloggning och kan stänga av den i profilen. Required: i en butik med Admin managed eller Customer choice anger användaren koden vid inloggning och kan inte stänga av den. Butiker med ett annat läge och inloggning i Backoffice ignorerar användarens läge. Befintliga användare påverkas inte, och en administratör kan ändra en ny användares läge i Backoffice. E-postverifiering behöver inte vara på: inloggningskoden bekräftar e-postadressen. En användare som skriver fel e-postadress vid registreringen kan inte logga in."
+      },
+      "StoreNewUserMode": {
+        "title": "Standardläge för MFA för nya användare",
+        "description": "Läget för multifaktorautentisering som varje ny användare i den här butiken får, oavsett butikens läge för multifaktorautentisering. Use global setting: följ det globala standardläget för MFA för nya användare. Off, Enabled, Required: som beskrivs för den globala inställningen. Befintliga användare påverkas inte."
       }
     }
   },

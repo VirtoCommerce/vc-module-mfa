@@ -76,7 +76,7 @@ public class Module : IModule, IHasConfiguration, IHasModuleService
         serviceCollection.AddTransient<IMfaSelfService, MfaSelfService>();
         serviceCollection.AddTransient<IMfaStatusService, MfaStatusService>();
         serviceCollection.AddTransient<IMfaService, MfaService>();
-        serviceCollection.AddTransient<EnableMfaForNewUserEventHandler>();
+        serviceCollection.AddTransient<NewUserMfaModeEventHandler>();
         serviceCollection.AddTransient<IBackofficeMfaSignInService, BackofficeMfaSignInService>();
 
         serviceCollection.AddTransient<ITwoFactorPolicy, MfaTwoFactorPolicy>();
@@ -98,7 +98,7 @@ public class Module : IModule, IHasConfiguration, IHasModuleService
         settingsRegistrar.RegisterSettings(ModuleConstants.Settings.AllSettings, ModuleInfo.Id);
         settingsRegistrar.RegisterSettingsForType(ModuleConstants.Settings.StoreSettings, nameof(Store));
 
-        appBuilder.RegisterEventHandler<UserChangedEvent, EnableMfaForNewUserEventHandler>();
+        appBuilder.RegisterEventHandler<UserChangedEvent, NewUserMfaModeEventHandler>();
 
         var permissionsRegistrar = serviceProvider.GetRequiredService<IPermissionsRegistrar>();
         permissionsRegistrar.RegisterPermissions(ModuleInfo.Id, "MFA", ModuleConstants.Security.Permissions.AllPermissions);

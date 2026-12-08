@@ -9,9 +9,13 @@
         "title": "多重身份验证",
         "description": "使用密码登录此店铺时，是否在密码之外还要求输入通过电子邮件发送的一次性验证码。Use global setting：遵循全局多重身份验证设置。Enabled：所有用户都需要。Disabled：不需要。Admin managed：仅管理员在 Backoffice 中设为 Required 的用户和组织需要；客户无法更改。Customer choice：客户自行开启或关闭，拥有 \"xapi:my_organization:mfa:manage\" 权限的组织维护者可为整个组织开启或关闭；默认关闭；管理员设置的 Required 无法关闭。Backoffice 登录仅遵循全局设置。"
       },
-      "EnableForNewUsers": {
-        "title": "默认为新用户启用 MFA",
-        "description": "为此店铺的每个新用户开启多重身份验证；用户可在个人资料中将其关闭。仅在 Customer choice 模式下有效。现有用户不受影响。无需启用电子邮件验证：登录验证码会确认电子邮件。注册时输错电子邮件的用户将无法登录。"
+      "NewUserMode": {
+        "title": "新用户的默认 MFA 模式",
+        "description": "每个新用户获得的多重身份验证模式，除非用户所在店铺设置了自己的模式；未指定店铺创建的用户也会获得该模式。Off：不设置任何模式。Enabled：在 Customer choice 店铺中，用户登录时输入验证码，并可在个人资料中将其关闭。Required：在 Admin managed 或 Customer choice 店铺中，用户登录时输入验证码，且无法关闭。采用其他模式的店铺和 Backoffice 登录会忽略用户的模式。现有用户不受影响，管理员可在 Backoffice 中更改新用户的模式。无需启用电子邮件验证：登录验证码会确认电子邮件。注册时输错电子邮件的用户将无法登录。"
+      },
+      "StoreNewUserMode": {
+        "title": "新用户的默认 MFA 模式",
+        "description": "此店铺的每个新用户获得的多重身份验证模式，无论店铺自身的多重身份验证模式如何。Use global setting：遵循新用户的全局默认 MFA 模式。Off、Enabled、Required：与全局设置中的说明相同。现有用户不受影响。"
       }
     }
   },
