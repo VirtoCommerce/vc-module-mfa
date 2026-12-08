@@ -875,7 +875,7 @@ public class MfaServiceTests : MfaTestsBase
         // Assert
         NotificationSender.Verify(x => x.ScheduleSendNotificationAsync(It.Is<Notification>(n =>
             (n.TenantIdentity == null || n.TenantIdentity.Id == null) &&
-            ((MfaSignInEmailNotification)n).From == null)), Times.Once);
+            ((MfaSignInEmailNotification)n).From == DefaultSender)), Times.Once);
     }
 
     [Fact]
