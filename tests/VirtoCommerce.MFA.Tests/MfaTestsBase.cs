@@ -56,6 +56,7 @@ public abstract class MfaTestsBase
     public const string DisabledStoreAdministratorId = "disabled-store-administrator";
     public const string DisabledStoreManagerId = "disabled-store-manager";
     public const string StoreSender = "store-admin@acme.com";
+    public const string DefaultSender = "noreply@acme.com";
     public const string EnabledStoreCustomerId = "enabled-store-customer";
     public const string LockedUserId = "locked-user";
     public const string LockoutDisabledUserId = "lockout-disabled-user";
@@ -266,7 +267,8 @@ public abstract class MfaTestsBase
         TwoFactorTokenService = new TwoFactorTokenService(new EphemeralDataProtectionProvider());
 
         MemberService = memberService;
-        var emailProvider = new EmailMfaProvider(memberService.Object, notificationSearchService.Object, NotificationSender.Object, NullLogger<EmailMfaProvider>.Instance);
+        var emailProvider = new EmailMfaProvider(memberService.Object, notificationSearchService.Object, NotificationSender.Object, NullLogger<EmailMfaProvider>.Instance,
+            Options.Create(new EmailSendingOptions { DefaultSender = DefaultSender }));
 
         var memoryCache = new MemoryCache(new MemoryCacheOptions());
         CodeDeliveryLimiter = new MfaCodeDeliveryLimiter(memoryCache, Options.Create(MfaOptions), TimeProvider);
