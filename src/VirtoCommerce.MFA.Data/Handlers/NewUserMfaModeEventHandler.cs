@@ -47,9 +47,9 @@ public class NewUserMfaModeEventHandler(
     protected virtual async Task<string> GetNewUserModeAsync(string storeId)
     {
         var storeNewUserMode = await GetStoreNewUserModeAsync(storeId);
-        if (!ModuleConstants.StoreModes.UseGlobalSetting.EqualsIgnoreCase(storeNewUserMode))
+        if (!storeNewUserMode.EqualsIgnoreCase(ModuleConstants.StoreModes.UseGlobalSetting))
         {
-            var storeMode = FindMode(storeNewUserMode, MfaModuleSettings.StoreNewUserMode.Name);
+            var storeMode = FindMode(storeNewUserMode, MfaModuleSettings.StoreNewUserMode);
             if (storeMode != null)
             {
                 return storeMode;
@@ -58,7 +58,7 @@ public class NewUserMfaModeEventHandler(
 
         var globalNewUserMode = await settingsManager.GetValueAsync<string>(MfaModuleSettings.NewUserMode);
 
-        return FindMode(globalNewUserMode, MfaModuleSettings.NewUserMode.Name) ?? ModuleConstants.Modes.Off;
+        return FindMode(globalNewUserMode, MfaModuleSettings.NewUserMode) ?? ModuleConstants.Modes.Off;
     }
 
     private async Task<string> GetStoreNewUserModeAsync(string storeId)
@@ -74,7 +74,7 @@ public class NewUserMfaModeEventHandler(
     }
 
     // The platform does not check a setting value against its allowed values, so an API call or a configuration override can store anything.
-    private string FindMode(string value, string settingName)
+    private string FindMode(string value, SettingDescriptor setting)
     {
         if (string.IsNullOrEmpty(value))
         {
@@ -84,7 +84,7 @@ public class NewUserMfaModeEventHandler(
         var mode = ModuleConstants.Modes.AllModes.FirstOrDefault(x => x.EqualsIgnoreCase(value));
         if (mode is null)
         {
-            logger.LogWarning("The setting {SettingName} has the unknown value {SettingValue}; it is ignored when a new user gets the default MFA mode", settingName, value);
+            logger.LogWarning("The setting {SettingName} has the unknown value {SettingValue}; it is ignored when a new user gets the default MFA mode", setting.Name, value);
         }
 
         return mode;
