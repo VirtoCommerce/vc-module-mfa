@@ -9,9 +9,13 @@
         "title": "Authentification multifacteur",
         "description": "Indique si une connexion par mot de passe à cette boutique nécessite, en plus du mot de passe, un code à usage unique envoyé par e-mail. Use global setting : suivre le paramètre global d'authentification multifacteur. Enabled : exigé pour chaque utilisateur. Disabled : non exigé pour les clients de la boutique ; les comptes du Backoffice et les utilisateurs des autres boutiques suivent le paramètre global. Admin managed : exigé uniquement pour les utilisateurs et organisations qu'un administrateur a définis sur Required dans le Backoffice ; les clients ne peuvent pas le modifier. Customer choice : les clients l'activent ou la désactivent pour eux-mêmes, et les responsables d'organisation disposant de l'autorisation \"xapi:my_organization:mfa:manage\" pour toute l'organisation ; désactivée par défaut ; un Required défini par un administrateur ne peut pas être désactivé. La connexion au Backoffice suit uniquement le paramètre global."
       },
-      "EnableForNewUsers": {
-        "title": "Activer la MFA par défaut pour les nouveaux utilisateurs",
-        "description": "Active l'authentification multifacteur pour chaque nouvel utilisateur de cette boutique ; l'utilisateur peut la désactiver dans son profil. Ne fonctionne que dans le mode Customer choice. Les utilisateurs existants ne sont pas concernés. La vérification de l'e-mail n'a pas besoin d'être activée : le code de connexion confirme l'e-mail. Un utilisateur qui se trompe d'e-mail à l'inscription ne peut pas se connecter."
+      "NewUserMode": {
+        "title": "Mode MFA par défaut pour les nouveaux utilisateurs",
+        "description": "Le mode d'authentification multifacteur que reçoit chaque nouvel utilisateur, sauf si la boutique de l'utilisateur définit le sien ; les utilisateurs créés sans boutique le reçoivent aussi. Off : aucun mode n'est défini. Enabled : dans une boutique en Customer choice, l'utilisateur saisit le code à la connexion et peut le désactiver dans son profil. Required : dans une boutique en Admin managed ou Customer choice, l'utilisateur saisit le code à la connexion et ne peut pas le désactiver. Les boutiques avec un autre mode et la connexion au Backoffice ignorent le mode de l'utilisateur. Les utilisateurs existants ne sont pas concernés, et un administrateur peut modifier le mode d'un nouvel utilisateur dans le Backoffice. La vérification de l'e-mail n'a pas besoin d'être activée : le code de connexion confirme l'e-mail. Un utilisateur qui se trompe d'e-mail à l'inscription ne peut pas se connecter."
+      },
+      "StoreNewUserMode": {
+        "title": "Mode MFA par défaut pour les nouveaux utilisateurs",
+        "description": "Le mode d'authentification multifacteur que reçoit chaque nouvel utilisateur de cette boutique, quel que soit le mode d'authentification multifacteur de la boutique. Use global setting : suivre le mode MFA par défaut global pour les nouveaux utilisateurs. Off, Enabled, Required : comme décrit pour le paramètre global. Les utilisateurs existants ne sont pas concernés."
       }
     }
   },

@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using VirtoCommerce.CustomerModule.Core.Model;
 using VirtoCommerce.MFA.Core;
 using VirtoCommerce.MFA.Core.Services;
+using VirtoCommerce.Platform.Core.Common;
 using VirtoCommerce.Platform.Core.Security;
 using VirtoCommerce.Platform.Core.Settings;
 using MfaModuleSettings = VirtoCommerce.MFA.Core.ModuleConstants.Settings.General;
@@ -76,7 +77,7 @@ public class MfaModeService(ISettingsManager settingsManager) : IMfaModeService
 
     protected virtual string NormalizeMode(string mode)
     {
-        return ModuleConstants.Modes.AllModes.FirstOrDefault(x => x.Equals(mode, StringComparison.OrdinalIgnoreCase))
+        return ModuleConstants.Modes.AllModes.FirstOrDefault(x => x.EqualsIgnoreCase(mode))
             ?? ModuleConstants.Modes.Off;
     }
 }

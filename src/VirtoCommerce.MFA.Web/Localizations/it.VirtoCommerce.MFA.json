@@ -9,9 +9,13 @@
         "title": "Autenticazione a più fattori",
         "description": "Indica se un accesso con password a questo negozio richiede, oltre alla password, un codice monouso inviato via e-mail. Use global setting: segue l'impostazione globale dell'autenticazione a più fattori. Enabled: richiesto per ogni utente. Disabled: non richiesto per i clienti del negozio; gli account del Backoffice e gli utenti di altri negozi seguono l'impostazione globale. Admin managed: richiesto solo per gli utenti e le organizzazioni che un amministratore ha impostato su Required nel Backoffice; i clienti non possono modificarlo. Customer choice: i clienti la attivano o disattivano per sé stessi, e i responsabili dell'organizzazione con l'autorizzazione \"xapi:my_organization:mfa:manage\" per l'intera organizzazione; disattivata per impostazione predefinita; un Required impostato da un amministratore non può essere disattivato. L'accesso al Backoffice segue solo l'impostazione globale."
       },
-      "EnableForNewUsers": {
-        "title": "Attiva MFA per i nuovi utenti per impostazione predefinita",
-        "description": "Attiva l'autenticazione a più fattori per ogni nuovo utente di questo negozio; l'utente può disattivarla nel profilo. Funziona solo nella modalità Customer choice. Gli utenti esistenti non sono interessati. La verifica dell'e-mail non deve essere attiva: il codice di accesso conferma l'e-mail. Un utente che sbaglia l'e-mail durante la registrazione non può accedere."
+      "NewUserMode": {
+        "title": "Modalità MFA predefinita per i nuovi utenti",
+        "description": "La modalità di autenticazione a più fattori che ogni nuovo utente riceve, a meno che il negozio dell'utente ne imposti una propria; la ricevono anche gli utenti creati senza negozio. Off: non viene impostata alcuna modalità. Enabled: in un negozio Customer choice l'utente inserisce il codice all'accesso e può disattivarla nel profilo. Required: in un negozio Admin managed o Customer choice l'utente inserisce il codice all'accesso e non può disattivarla. I negozi con un'altra modalità e l'accesso al Backoffice ignorano la modalità dell'utente. Gli utenti esistenti non sono interessati e un amministratore può modificare la modalità di un nuovo utente nel Backoffice. La verifica dell'e-mail non deve essere attiva: il codice di accesso conferma l'e-mail. Un utente che sbaglia l'e-mail durante la registrazione non può accedere."
+      },
+      "StoreNewUserMode": {
+        "title": "Modalità MFA predefinita per i nuovi utenti",
+        "description": "La modalità di autenticazione a più fattori che ogni nuovo utente di questo negozio riceve, qualunque sia la modalità di autenticazione a più fattori del negozio. Use global setting: segue la modalità MFA predefinita globale per i nuovi utenti. Off, Enabled, Required: come descritto per l'impostazione globale. Gli utenti esistenti non sono interessati."
       }
     }
   },
