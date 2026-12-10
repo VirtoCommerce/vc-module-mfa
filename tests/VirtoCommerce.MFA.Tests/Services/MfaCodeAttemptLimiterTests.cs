@@ -94,6 +94,22 @@ public class MfaCodeAttemptLimiterTests
     }
 
     [Fact]
+    public async Task GetRetryAfterSecondsAsync_Should_ReportNothing_While_AttemptsAreLeft()
+    {
+        // Arrange
+        for (var i = 0; i < MaxCodeAttempts - 1; i++)
+        {
+            await _limiter.TryConsumeAttemptAsync("user-1");
+        }
+
+        // Act
+        var seconds = await _limiter.GetRetryAfterSecondsAsync("user-1");
+
+        // Assert
+        Assert.Null(seconds);
+    }
+
+    [Fact]
     public async Task ResetAsync_Should_RestoreTheAttempts()
     {
         // Arrange

@@ -28,6 +28,7 @@
       "code-resent": "Koodi lähetetty uudelleen.",
       "errors": {
         "invalid_code": "Koodi ei kelpaa. Tarkista se ja yritä uudelleen.",
+        "code_expired": "Koodi on vanhentunut. Pyydä uusi koodi.",
         "invalid_two_factor_token": "Kirjautumisistuntosi on vanhentunut. Kirjaudu uudelleen.",
         "code_attempts_exceeded": "Liian monta virheellistä koodia. Odota muutama minuutti ja kirjaudu uudelleen.",
         "user_is_locked_out": "Tilisi on lukittu. Ota yhteyttä järjestelmänvalvojaan.",

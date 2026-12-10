@@ -21,4 +21,10 @@ public interface IMfaService
     Task<MfaResult> VerifyCodeAsync(string twoFactorToken, string code, string storeId, string purpose = null);
 
     Task<bool> AcceptCodeAsync(ApplicationUser user, IMfaProvider mfaProvider);
+
+    /// <summary>
+    /// Whether the last code sent to the user is older than <see cref="MfaOptions.CodeLifetime"/>.
+    /// Always false for a provider that sends no code.
+    /// </summary>
+    Task<bool> IsCodeExpiredAsync(ApplicationUser user, IMfaProvider mfaProvider) => Task.FromResult(false);
 }
