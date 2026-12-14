@@ -28,6 +28,7 @@
       "code-resent": "Código enviado de nuevo.",
       "errors": {
         "invalid_code": "El código no es válido. Compruébelo e inténtelo de nuevo.",
+        "code_expired": "Este código ha caducado. Solicite un código nuevo.",
         "invalid_two_factor_token": "Su sesión de inicio de sesión ha caducado. Inicie sesión de nuevo.",
         "code_attempts_exceeded": "Demasiados códigos incorrectos. Espere unos minutos y vuelva a iniciar sesión.",
         "user_is_locked_out": "Su cuenta ha sido bloqueada. Póngase en contacto con su administrador.",

@@ -1,6 +1,8 @@
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Moq;
 using VirtoCommerce.CustomerModule.Core.Services;
+using VirtoCommerce.MFA.Core.Models;
 using VirtoCommerce.MFA.Data.Providers;
 using VirtoCommerce.NotificationsModule.Core.Services;
 using VirtoCommerce.Platform.Core.Security;
@@ -21,7 +23,7 @@ public class EmailMfaProviderTests
     {
         // Arrange
         var provider = new EmailMfaProvider(Mock.Of<IMemberService>(), Mock.Of<INotificationSearchService>(),
-            Mock.Of<INotificationSender>(), NullLogger<EmailMfaProvider>.Instance);
+            Mock.Of<INotificationSender>(), NullLogger<EmailMfaProvider>.Instance, Options.Create(new MfaOptions()));
 
         // Act
         var destination = provider.GetDestination(new ApplicationUser { Email = email });

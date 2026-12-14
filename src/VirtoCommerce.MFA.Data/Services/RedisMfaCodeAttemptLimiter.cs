@@ -41,6 +41,20 @@ public class RedisMfaCodeAttemptLimiter(
         return (long)attempts <= options.Value.MaxCodeAttempts;
     }
 
+    public virtual async Task<int?> GetRetryAfterSecondsAsync(string userId)
+    {
+        var key = GetKey(userId);
+        var attempts = await Database.StringGetAsync(key);
+        if (attempts.IsNull || (long)attempts < options.Value.MaxCodeAttempts)
+        {
+            return null;
+        }
+
+        var timeToLive = await Database.KeyTimeToLiveAsync(key);
+
+        return timeToLive > TimeSpan.Zero ? (int)Math.Ceiling(timeToLive.Value.TotalSeconds) : null;
+    }
+
     public virtual async Task ResetAsync(string userId)
     {
         var key = GetKey(userId);

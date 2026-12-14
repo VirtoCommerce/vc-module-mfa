@@ -28,6 +28,7 @@
       "code-resent": "Kod wysłano ponownie.",
       "errors": {
         "invalid_code": "Kod jest nieprawidłowy. Sprawdź go i spróbuj ponownie.",
+        "code_expired": "Ten kod wygasł. Poproś o nowy kod.",
         "invalid_two_factor_token": "Sesja logowania wygasła. Zaloguj się ponownie.",
         "code_attempts_exceeded": "Zbyt wiele nieprawidłowych kodów. Odczekaj kilka minut i zaloguj się ponownie.",
         "user_is_locked_out": "Twoje konto zostało zablokowane. Skontaktuj się z administratorem.",
