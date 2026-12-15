@@ -11,7 +11,7 @@
       },
       "NewUserMode": {
         "title": "Standard MFA-modus for nye brukere",
-        "description": "Modusen for flerfaktorautentisering som hver ny bruker får, med mindre brukerens butikk setter sin egen; brukere som opprettes uten butikk får den også. Off: ingen modus settes. Enabled: i en butikk med Customer choice skriver brukeren inn koden ved pålogging og kan slå den av i profilen. Required: i en butikk med Admin managed eller Customer choice skriver brukeren inn koden ved pålogging og kan ikke slå den av. Butikker med en annen modus og pålogging i Backoffice ignorerer brukerens modus. Eksisterende brukere påvirkes ikke, og en administrator kan endre modusen til en ny bruker i Backoffice. E-postverifisering trenger ikke være på: påloggingskoden bekrefter e-posten. En bruker som skriver feil e-post ved registrering, kan ikke logge på."
+        "description": "Modusen for flerfaktorautentisering som hver ny bruker får, med mindre brukerens butikk setter sin egen; brukere som opprettes uten butikk får den også. Off: ingen modus settes. Enabled: i en butikk med Customer choice skriver brukeren inn koden ved pålogging og kan slå den av i profilen. Required: i en butikk med Admin managed eller Customer choice skriver brukeren inn koden ved pålogging og kan ikke slå den av. Butikker med en annen modus og pålogging i Backoffice ignorerer brukerens modus. Eksisterende brukere påvirkes ikke, og en administrator kan endre modusen til en ny bruker i Backoffice. Koden sendes bare til en bekreftet e-post: en ny bruker som må skrive den inn, kan ikke logge på før e-posten er bekreftet."
       },
       "StoreNewUserMode": {
         "title": "Standard MFA-modus for nye brukere",

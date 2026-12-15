@@ -11,7 +11,7 @@
       },
       "NewUserMode": {
         "title": "Default MFA mode for new users",
-        "description": "The multi-factor authentication mode every new user gets, unless the user's store sets its own; users created without a store get it too. Off: no mode is set. Enabled: in a Customer choice store the user enters the code at sign-in and can turn it off in the profile. Required: in an Admin managed or Customer choice store the user enters the code at sign-in and can't turn it off. Stores with another mode and the Backoffice sign-in ignore the user's mode. Existing users are not affected, and an administrator can change a new user's mode in the Backoffice. Email verification does not have to be on: the sign-in code confirms the email. A user who mistypes the email at registration can't sign in."
+        "description": "The multi-factor authentication mode every new user gets, unless the user's store sets its own; users created without a store get it too. Off: no mode is set. Enabled: in a Customer choice store the user enters the code at sign-in and can turn it off in the profile. Required: in an Admin managed or Customer choice store the user enters the code at sign-in and can't turn it off. Stores with another mode and the Backoffice sign-in ignore the user's mode. Existing users are not affected, and an administrator can change a new user's mode in the Backoffice. The code is sent only to a confirmed email: a new user who has to enter it can't sign in until the email is confirmed."
       },
       "StoreNewUserMode": {
         "title": "Default MFA mode for new users",

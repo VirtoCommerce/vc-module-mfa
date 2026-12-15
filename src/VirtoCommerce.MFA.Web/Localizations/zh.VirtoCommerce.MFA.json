@@ -11,7 +11,7 @@
       },
       "NewUserMode": {
         "title": "新用户的默认 MFA 模式",
-        "description": "每个新用户获得的多重身份验证模式，除非用户所在店铺设置了自己的模式；未指定店铺创建的用户也会获得该模式。Off：不设置任何模式。Enabled：在 Customer choice 店铺中，用户登录时输入验证码，并可在个人资料中将其关闭。Required：在 Admin managed 或 Customer choice 店铺中，用户登录时输入验证码，且无法关闭。采用其他模式的店铺和 Backoffice 登录会忽略用户的模式。现有用户不受影响，管理员可在 Backoffice 中更改新用户的模式。无需启用电子邮件验证：登录验证码会确认电子邮件。注册时输错电子邮件的用户将无法登录。"
+        "description": "每个新用户获得的多重身份验证模式，除非用户所在店铺设置了自己的模式；未指定店铺创建的用户也会获得该模式。Off：不设置任何模式。Enabled：在 Customer choice 店铺中，用户登录时输入验证码，并可在个人资料中将其关闭。Required：在 Admin managed 或 Customer choice 店铺中，用户登录时输入验证码，且无法关闭。采用其他模式的店铺和 Backoffice 登录会忽略用户的模式。现有用户不受影响，管理员可在 Backoffice 中更改新用户的模式。验证码只会发送到已确认的电子邮件：需要输入验证码的新用户在电子邮件确认之前无法登录。"
       },
       "StoreNewUserMode": {
         "title": "新用户的默认 MFA 模式",

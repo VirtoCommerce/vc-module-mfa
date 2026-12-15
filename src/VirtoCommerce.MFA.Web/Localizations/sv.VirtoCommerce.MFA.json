@@ -11,7 +11,7 @@
       },
       "NewUserMode": {
         "title": "Standardläge för MFA för nya användare",
-        "description": "Läget för multifaktorautentisering som varje ny användare får, om inte användarens butik anger ett eget; användare som skapas utan butik får det också. Off: inget läge anges. Enabled: i en butik med Customer choice anger användaren koden vid inloggning och kan stänga av den i profilen. Required: i en butik med Admin managed eller Customer choice anger användaren koden vid inloggning och kan inte stänga av den. Butiker med ett annat läge och inloggning i Backoffice ignorerar användarens läge. Befintliga användare påverkas inte, och en administratör kan ändra en ny användares läge i Backoffice. E-postverifiering behöver inte vara på: inloggningskoden bekräftar e-postadressen. En användare som skriver fel e-postadress vid registreringen kan inte logga in."
+        "description": "Läget för multifaktorautentisering som varje ny användare får, om inte användarens butik anger ett eget; användare som skapas utan butik får det också. Off: inget läge anges. Enabled: i en butik med Customer choice anger användaren koden vid inloggning och kan stänga av den i profilen. Required: i en butik med Admin managed eller Customer choice anger användaren koden vid inloggning och kan inte stänga av den. Butiker med ett annat läge och inloggning i Backoffice ignorerar användarens läge. Befintliga användare påverkas inte, och en administratör kan ändra en ny användares läge i Backoffice. Koden skickas bara till en bekräftad e-postadress: en ny användare som måste ange den kan inte logga in förrän e-postadressen är bekräftad."
       },
       "StoreNewUserMode": {
         "title": "Standardläge för MFA för nya användare",

@@ -11,7 +11,7 @@
       },
       "NewUserMode": {
         "title": "Modo de MFA padrão para novos usuários",
-        "description": "O modo de autenticação multifator que cada novo usuário recebe, a menos que a loja do usuário defina o seu próprio; usuários criados sem loja também o recebem. Off: nenhum modo é definido. Enabled: em uma loja com Customer choice, o usuário informa o código no login e pode desativá-lo no perfil. Required: em uma loja com Admin managed ou Customer choice, o usuário informa o código no login e não pode desativá-lo. Lojas com outro modo e o login no Backoffice ignoram o modo do usuário. Os usuários existentes não são afetados, e um administrador pode alterar o modo de um novo usuário no Backoffice. A verificação de e-mail não precisa estar ativada: o código de login confirma o e-mail. Um usuário que errar o e-mail no registro não consegue entrar."
+        "description": "O modo de autenticação multifator que cada novo usuário recebe, a menos que a loja do usuário defina o seu próprio; usuários criados sem loja também o recebem. Off: nenhum modo é definido. Enabled: em uma loja com Customer choice, o usuário informa o código no login e pode desativá-lo no perfil. Required: em uma loja com Admin managed ou Customer choice, o usuário informa o código no login e não pode desativá-lo. Lojas com outro modo e o login no Backoffice ignoram o modo do usuário. Os usuários existentes não são afetados, e um administrador pode alterar o modo de um novo usuário no Backoffice. O código é enviado apenas para um e-mail confirmado: um novo usuário que precisa digitá-lo não consegue entrar até que o e-mail seja confirmado."
       },
       "StoreNewUserMode": {
         "title": "Modo de MFA padrão para novos usuários",
