@@ -15,4 +15,5 @@ public enum MfaOutcome
     SignInNotAllowed,
     DuplicateEmail,
     AcceptedCodeNotRecorded,
+    CodeExpired,
 }

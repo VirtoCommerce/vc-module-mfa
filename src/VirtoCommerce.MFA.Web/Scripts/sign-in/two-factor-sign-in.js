@@ -5,6 +5,7 @@ angular.module('virtoCommerce.mfa')
             var CODE_PATTERN = /^\d{6}$/;
             var RESEND_TOO_SOON = 'resend_too_soon';
             var INVALID_CODE = 'invalid_code';
+            var CODE_EXPIRED = 'code_expired';
             var resendDeadline = 0;
             var resendTimer = null;
 
@@ -86,7 +87,7 @@ angular.module('virtoCommerce.mfa')
             function showError(error) {
                 var code = error && error.code;
 
-                $scope.isFinalError = code !== INVALID_CODE;
+                $scope.isFinalError = code !== INVALID_CODE && code !== CODE_EXPIRED;
 
                 var key = 'mfa.sign-in.errors.' + code;
                 var message = code ? $translate.instant(key) : null;

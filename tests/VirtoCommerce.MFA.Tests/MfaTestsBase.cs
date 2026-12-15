@@ -202,7 +202,7 @@ public abstract class MfaTestsBase
             .Setup(x => x.GetEmailAsync(It.IsAny<ApplicationUser>()))
             .ReturnsAsync((ApplicationUser user) => user.Email);
 
-        var emailTokenProvider = new MfaEmailTokenProvider();
+        var emailTokenProvider = new MfaEmailTokenProvider(Options.Create(MfaOptions), TimeProvider);
 
         UserManager
             .Setup(x => x.GetValidTwoFactorProvidersAsync(It.IsAny<ApplicationUser>()))
@@ -224,6 +224,11 @@ public abstract class MfaTestsBase
             .Setup(x => x.SetAuthenticationTokenAsync(It.IsAny<ApplicationUser>(),
                 ModuleConstants.Security.CodeStampLoginProvider, ModuleConstants.Security.CodeStampName, It.IsAny<string>()))
             .ReturnsAsync((ApplicationUser user, string _, string _, string codeStamp) => UpdateCodeStamp(user, codeStamp));
+
+        UserManager
+            .Setup(x => x.GetAuthenticationTokenAsync(It.IsAny<ApplicationUser>(),
+                ModuleConstants.Security.CodeStampLoginProvider, ModuleConstants.Security.CodeStampName))
+            .ReturnsAsync((ApplicationUser user, string _, string _) => _codeStamps.GetValueOrDefault(user.Id));
 
         UserManager
             .Setup(x => x.AccessFailedAsync(It.IsAny<ApplicationUser>()))
@@ -282,7 +287,7 @@ public abstract class MfaTestsBase
 
         MemberService = memberService;
         var emailProvider = new EmailMfaProvider(memberService.Object, notificationSearchService.Object, NotificationSender.Object, NullLogger<EmailMfaProvider>.Instance,
-            Options.Create(new EmailSendingOptions { DefaultSender = DefaultSender }));
+            Options.Create(MfaOptions), Options.Create(new EmailSendingOptions { DefaultSender = DefaultSender }));
 
         var memoryCache = new MemoryCache(new MemoryCacheOptions());
         CodeDeliveryLimiter = new MfaCodeDeliveryLimiter(memoryCache, Options.Create(MfaOptions), TimeProvider);
