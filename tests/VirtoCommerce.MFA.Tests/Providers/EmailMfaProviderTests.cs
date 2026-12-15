@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Moq;
 using VirtoCommerce.CustomerModule.Core.Services;
+using VirtoCommerce.MFA.Core.Models;
 using VirtoCommerce.MFA.Core.Notifications;
 using VirtoCommerce.MFA.Data.Providers;
 using VirtoCommerce.NotificationsModule.Core.Model;
@@ -89,7 +90,8 @@ public class EmailMfaProviderTests
             });
 
         return new EmailMfaProvider(Mock.Of<IMemberService>(), notificationSearchService.Object, _notificationSender.Object,
-            NullLogger<EmailMfaProvider>.Instance, Options.Create(new EmailSendingOptions { DefaultSender = DefaultSender }));
+            NullLogger<EmailMfaProvider>.Instance, Options.Create(new MfaOptions()),
+            Options.Create(new EmailSendingOptions { DefaultSender = DefaultSender }));
     }
 
     private void VerifySentFrom(string expectedSender)

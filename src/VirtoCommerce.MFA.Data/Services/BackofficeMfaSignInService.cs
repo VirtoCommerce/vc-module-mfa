@@ -73,9 +73,10 @@ public class BackofficeMfaSignInService(
             return await FailAsync(MfaResult.Fail(MfaOutcome.ProviderNotAvailable, user, provider));
         }
 
-        if (!await codeAttemptLimiter.TryConsumeAttemptAsync(user.Id))
+        var refusal = await CheckCodeAttemptAsync(user, mfaProvider);
+        if (refusal != null)
         {
-            return await FailAsync(MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, user, mfaProvider.Name));
+            return await FailAsync(refusal);
         }
 
         var signInResult = await signInManager.TwoFactorSignInAsync(mfaProvider.Name, code, rememberMe, rememberClient: false);
@@ -91,7 +92,7 @@ public class BackofficeMfaSignInService(
 
         if (!signInResult.Succeeded)
         {
-            return await FailAsync(MfaResult.Fail(MfaOutcome.InvalidCode, user, mfaProvider.Name));
+            return await FailAsync(await GetWrongCodeResultAsync(user, mfaProvider));
         }
 
         user = await UserManager.FindByIdAsync(user.Id);
@@ -129,6 +130,50 @@ public class BackofficeMfaSignInService(
     protected virtual Task<bool> IsBackofficeAccessDeniedAsync(ApplicationUser user)
     {
         return UserManager.IsInRoleAsync(user, PlatformConstants.Security.SystemRoles.Customer);
+    }
+
+    /// <summary>
+    /// Refuses the code before it is checked: an expired code, or a wrong code limit already reached.
+    /// Otherwise counts the attempt and returns null.
+    /// </summary>
+    protected virtual async Task<MfaResult> CheckCodeAttemptAsync(ApplicationUser user, IMfaProvider mfaProvider)
+    {
+        if (await mfaService.IsCodeExpiredAsync(user, mfaProvider))
+        {
+            return MfaResult.Fail(MfaOutcome.CodeExpired, user, mfaProvider.Name);
+        }
+
+        if (!await codeAttemptLimiter.TryConsumeAttemptAsync(user.Id))
+        {
+            return await GetCodeAttemptsExceededResultAsync(user, mfaProvider);
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// A wrong code that spent the last attempt reports the limit and the wait at once, not after one more code.
+    /// </summary>
+    protected virtual async Task<MfaResult> GetWrongCodeResultAsync(ApplicationUser user, IMfaProvider mfaProvider)
+    {
+        var retryAfterSeconds = await codeAttemptLimiter.GetRetryAfterSecondsAsync(user.Id);
+        if (retryAfterSeconds == null)
+        {
+            return MfaResult.Fail(MfaOutcome.InvalidCode, user, mfaProvider.Name);
+        }
+
+        var result = MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, user, mfaProvider.Name);
+        result.RetryAfterSeconds = retryAfterSeconds;
+
+        return result;
+    }
+
+    protected virtual async Task<MfaResult> GetCodeAttemptsExceededResultAsync(ApplicationUser user, IMfaProvider mfaProvider)
+    {
+        var result = MfaResult.Fail(MfaOutcome.CodeAttemptsExceeded, user, mfaProvider.Name);
+        result.RetryAfterSeconds = await codeAttemptLimiter.GetRetryAfterSecondsAsync(user.Id);
+
+        return result;
     }
 
     protected virtual async Task<MfaResult> FailAsync(MfaResult result)

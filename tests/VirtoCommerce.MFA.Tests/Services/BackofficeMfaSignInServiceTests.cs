@@ -310,6 +310,66 @@ public class BackofficeMfaSignInServiceTests : MfaTestsBase
     }
 
     [Fact]
+    public async Task SignInAsync_Should_ReportCodeExpiredWithoutCheckingOrCountingIt_When_CodeLifetimeHasPassed()
+    {
+        // Arrange
+        TwoFactorAuthenticationUser = BackofficeUser;
+        await _service.SendCodeAsync();
+        TimeProvider.Advance(MfaOptions.CodeLifetime);
+
+        // Act
+        var result = await _service.SignInAsync(CurrentCode(BackofficeUser));
+
+        // Assert
+        Assert.Equal(MfaOutcome.CodeExpired, result.Outcome);
+        Assert.Equal(0, BackofficeUser.AccessFailedCount);
+        for (var i = 0; i < MfaOptions.MaxCodeAttempts; i++)
+        {
+            Assert.True(await CodeAttemptLimiter.TryConsumeAttemptAsync(BackofficeUserId));
+        }
+
+        SignInManager.Verify(x => x.TwoFactorSignInAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<bool>(), It.IsAny<bool>()), Times.Never);
+        VerifySignInAttempt(succeeded: false, ModuleConstants.Security.FailureReason.CodeExpired);
+    }
+
+    [Fact]
+    public async Task SignInAsync_Should_ReportCodeAttemptsExceededWithWait_When_LastAttemptIsWrong()
+    {
+        // Arrange
+        TwoFactorAuthenticationUser = BackofficeUser;
+        for (var i = 0; i < MfaOptions.MaxCodeAttempts - 1; i++)
+        {
+            Assert.Equal(MfaOutcome.InvalidCode, (await _service.SignInAsync(InvalidCode)).Outcome);
+        }
+
+        // Act
+        var result = await _service.SignInAsync(InvalidCode);
+
+        // Assert
+        Assert.Equal(MfaOutcome.CodeAttemptsExceeded, result.Outcome);
+        Assert.Equal((int)MfaOptions.TwoFactorTokenLifetime.TotalSeconds, result.RetryAfterSeconds);
+        VerifySignInAttempt(succeeded: false, ModuleConstants.Security.FailureReason.CodeAttemptsExceeded);
+    }
+
+    [Fact]
+    public async Task SignInAsync_Should_ReportWaitUntilWrongCodeWindowEnds_When_WrongCodeLimitIsReached()
+    {
+        // Arrange
+        TwoFactorAuthenticationUser = BackofficeUser;
+        for (var i = 0; i < MfaOptions.MaxCodeAttempts; i++)
+        {
+            await _service.SignInAsync(InvalidCode);
+        }
+
+        // Act
+        var result = await _service.SignInAsync(ValidCode);
+
+        // Assert
+        Assert.Equal(MfaOutcome.CodeAttemptsExceeded, result.Outcome);
+        Assert.Equal((int)MfaOptions.TwoFactorTokenLifetime.TotalSeconds, result.RetryAfterSeconds);
+    }
+
+    [Fact]
     public async Task SignInAsync_Should_CountTheAttemptBeforeTheCodeIsChecked()
     {
         // Arrange
