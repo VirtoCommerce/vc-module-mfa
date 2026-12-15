@@ -90,7 +90,10 @@ public class MfaRequirementService(
 
     protected virtual string GetStoreMode(Store store)
     {
-        return store?.Settings.GetValue<string>(MfaModuleSettings.StoreMode) ?? ModuleConstants.StoreModes.UseGlobalSetting;
+        var storeMode = store?.Settings.GetValue<string>(MfaModuleSettings.StoreMode);
+
+        return ModuleConstants.StoreModes.AllStoreModes.FirstOrDefault(x => x.EqualsIgnoreCase(storeMode))
+            ?? ModuleConstants.StoreModes.UseGlobalSetting;
     }
 
     /// <summary>

@@ -9,6 +9,7 @@ using VirtoCommerce.MFA.Core.Models;
 using VirtoCommerce.MFA.Core.Notifications;
 using VirtoCommerce.MFA.Core.Services;
 using VirtoCommerce.NotificationsModule.Core.Extensions;
+using VirtoCommerce.NotificationsModule.Core.Model;
 using VirtoCommerce.NotificationsModule.Core.Services;
 using VirtoCommerce.Platform.Core.Common;
 using VirtoCommerce.Platform.Core.Security;
@@ -21,7 +22,8 @@ public class EmailMfaProvider(
     INotificationSearchService notificationSearchService,
     INotificationSender notificationSender,
     ILogger<EmailMfaProvider> logger,
-    IOptions<MfaOptions> options)
+    IOptions<MfaOptions> options,
+    IOptions<EmailSendingOptions> emailSendingOptions)
     : IMfaProvider
 {
     private const int MinLengthToShowFirstCharacter = 2;
@@ -33,7 +35,8 @@ public class EmailMfaProvider(
         INotificationSearchService notificationSearchService,
         INotificationSender notificationSender,
         ILogger<EmailMfaProvider> logger)
-        : this(memberService, notificationSearchService, notificationSender, logger, Options.Create(new MfaOptions()))
+        : this(memberService, notificationSearchService, notificationSender, logger, Options.Create(new MfaOptions()),
+            Options.Create(new EmailSendingOptions()))
     {
     }
 
@@ -74,7 +77,7 @@ public class EmailMfaProvider(
         notification.Code = code;
         notification.ExpiresInMinutes = GetExpiresInMinutes();
         notification.LanguageCode = await GetLanguageAsync(store, user);
-        notification.From = GetSender(store) ?? notification.From;
+        notification.From = GetSender(store) ?? notification.From.EmptyToNull() ?? emailSendingOptions.Value.DefaultSender;
 
         await notificationSender.ScheduleSendNotificationAsync(notification);
 

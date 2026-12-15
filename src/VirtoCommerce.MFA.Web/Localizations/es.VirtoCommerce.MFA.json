@@ -9,9 +9,13 @@
         "title": "Autenticación multifactor",
         "description": "Indica si un inicio de sesión con contraseña en esta tienda necesita, además de la contraseña, un código de un solo uso enviado por correo. Use global setting: seguir la configuración global de autenticación multifactor. Enabled: obligatorio para todos los usuarios. Disabled: no obligatorio para los clientes de la propia tienda; las cuentas del Backoffice y los usuarios de otras tiendas siguen la configuración global. Admin managed: obligatorio solo para los usuarios y organizaciones que un administrador configuró como Required en el Backoffice; los clientes no pueden cambiarlo. Customer choice: los clientes la activan o desactivan para sí mismos, y los responsables de organización con el permiso \"xapi:my_organization:mfa:manage\" para toda la organización; desactivada de forma predeterminada; un Required configurado por un administrador no se puede desactivar. El inicio de sesión en el Backoffice sigue solo la configuración global."
       },
-      "EnableForNewUsers": {
-        "title": "Activar MFA para nuevos usuarios por defecto",
-        "description": "Activa la autenticación multifactor para cada nuevo usuario de esta tienda; el usuario puede desactivarla en el perfil. Solo funciona en el modo Customer choice. Los usuarios existentes no se ven afectados. No es necesario activar la verificación del correo: el código de inicio de sesión confirma el correo. Un usuario que se equivoque al escribir el correo en el registro no podrá iniciar sesión."
+      "NewUserMode": {
+        "title": "Modo de MFA predeterminado para nuevos usuarios",
+        "description": "El modo de autenticación multifactor que recibe cada nuevo usuario, salvo que la tienda del usuario defina uno propio; los usuarios creados sin tienda también lo reciben. Off: no se establece ningún modo. Enabled: en una tienda con Customer choice el usuario introduce el código al iniciar sesión y puede desactivarlo en el perfil. Required: en una tienda con Admin managed o Customer choice el usuario introduce el código al iniciar sesión y no puede desactivarlo. Las tiendas con otro modo y el inicio de sesión en el Backoffice ignoran el modo del usuario. Los usuarios existentes no se ven afectados, y un administrador puede cambiar el modo de un nuevo usuario en el Backoffice. No es necesario activar la verificación del correo: el código de inicio de sesión confirma el correo. Un usuario que se equivoque al escribir el correo en el registro no podrá iniciar sesión."
+      },
+      "StoreNewUserMode": {
+        "title": "Modo de MFA predeterminado para nuevos usuarios",
+        "description": "El modo de autenticación multifactor que recibe cada nuevo usuario de esta tienda, sea cual sea el modo de autenticación multifactor de la tienda. Use global setting: seguir el modo de MFA predeterminado global para nuevos usuarios. Off, Enabled, Required: como se describe para la configuración global. Los usuarios existentes no se ven afectados."
       }
     }
   },
