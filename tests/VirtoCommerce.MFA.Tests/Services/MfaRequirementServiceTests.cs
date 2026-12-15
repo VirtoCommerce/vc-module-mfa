@@ -1,12 +1,32 @@
+using System.Linq;
 using System.Threading.Tasks;
 using VirtoCommerce.MFA.Core;
 using Xunit;
+using MfaModuleSettings = VirtoCommerce.MFA.Core.ModuleConstants.Settings.General;
 
 namespace VirtoCommerce.MFA.Tests.Services;
 
 [Trait("Category", "Unit")]
 public class MfaRequirementServiceTests : MfaTestsBase
 {
+    [Theory]
+    [InlineData("adminmanaged", ModuleConstants.StoreModes.AdminManaged)]
+    [InlineData("CUSTOMERCHOICE", ModuleConstants.StoreModes.CustomerChoice)]
+    [InlineData("disabled", ModuleConstants.StoreModes.Disabled)]
+    [InlineData("use global setting", ModuleConstants.StoreModes.UseGlobalSetting)]
+    [InlineData("Requried", ModuleConstants.StoreModes.UseGlobalSetting)]
+    public async Task GetStoreModeAsync_Should_ReturnTheKnownModeIgnoringCase_OrElseUseGlobalSetting(string storedValue, string expectedMode)
+    {
+        // Arrange
+        Stores.Single(x => x.Id == StoreId).Settings.Single(x => x.Name == MfaModuleSettings.StoreMode.Name).Value = storedValue;
+
+        // Act
+        var storeMode = await RequirementService.GetStoreModeAsync(StoreId);
+
+        // Assert
+        Assert.Equal(expectedMode, storeMode);
+    }
+
     [Theory]
     [InlineData(null, false, ActiveUserId, false)]
     [InlineData(null, true, ActiveUserId, true)]

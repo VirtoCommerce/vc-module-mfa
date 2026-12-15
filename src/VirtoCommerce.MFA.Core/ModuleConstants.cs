@@ -63,6 +63,8 @@ public static class ModuleConstants
         public const string AdminManaged = "AdminManaged";
 
         public const string CustomerChoice = "CustomerChoice";
+
+        public static string[] AllStoreModes { get; } = [UseGlobalSetting, Enabled, Disabled, AdminManaged, CustomerChoice];
     }
 
     public static class Modes
@@ -110,6 +112,24 @@ public static class ModuleConstants
                 AllowedValues = [StoreModes.UseGlobalSetting, StoreModes.Enabled, StoreModes.Disabled, StoreModes.AdminManaged, StoreModes.CustomerChoice],
             };
 
+            public static readonly SettingDescriptor NewUserMode = new()
+            {
+                Name = "MultiFactorAuthentication.NewUserMode",
+                GroupName = "Platform|Security",
+                ValueType = SettingValueType.ShortText,
+                DefaultValue = Modes.Off,
+                AllowedValues = [Modes.Off, Modes.Enabled, Modes.Required],
+            };
+
+            public static readonly SettingDescriptor StoreNewUserMode = new()
+            {
+                Name = "MultiFactorAuthentication.StoreNewUserMode",
+                GroupName = "Store|Security",
+                ValueType = SettingValueType.ShortText,
+                DefaultValue = StoreModes.UseGlobalSetting,
+                AllowedValues = [StoreModes.UseGlobalSetting, Modes.Off, Modes.Enabled, Modes.Required],
+            };
+
             public static readonly SettingDescriptor UserMode = new()
             {
                 Name = "MultiFactorAuthentication.UserMode",
@@ -136,6 +156,7 @@ public static class ModuleConstants
             get
             {
                 yield return General.StoreMode;
+                yield return General.StoreNewUserMode;
             }
         }
 
@@ -144,7 +165,9 @@ public static class ModuleConstants
             get
             {
                 yield return General.MfaEnabled;
+                yield return General.NewUserMode;
                 yield return General.StoreMode;
+                yield return General.StoreNewUserMode;
                 yield return General.UserMode;
                 yield return General.OrganizationMode;
             }
