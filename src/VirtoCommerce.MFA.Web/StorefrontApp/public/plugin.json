@@ -1,0 +1,7 @@
+{
+  "id": "mfa",
+  "remote": {
+    "name": "mfa",
+    "exposed": "./plugin"
+  }
+}

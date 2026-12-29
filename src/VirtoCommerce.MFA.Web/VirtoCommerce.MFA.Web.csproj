@@ -47,8 +47,9 @@
        build: listed when the project loads, a clean checkout (no plugins/ yet) would copy nothing. -->
   <Target Name="CopyAdminShellPluginOnPublish" AfterTargets="Publish" DependsOnTargets="BuildAdminShellPlugin" Condition="'$(SkipAdminShellPlugin)' != 'true'">
     <ItemGroup>
-      <AdminShellPlugin Include="$(MSBuildProjectDirectory)\plugins\**\*" />
+      <AdminShellPlugin Include="$(MSBuildProjectDirectory)\plugins\admin-shell\**\*" />
     </ItemGroup>
-    <Copy SourceFiles="@(AdminShellPlugin)" DestinationFiles="$(PublishDir)\..\plugins\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Copy SourceFiles="@(AdminShellPlugin)" DestinationFiles="$(PublishDir)\..\plugins\admin-shell\%(RecursiveDir)%(Filename)%(Extension)" />
   </Target>
+  <Import Project="StorefrontApp\storefront-plugin.targets" />
 </Project>
