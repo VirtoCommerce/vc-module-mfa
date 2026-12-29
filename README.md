@@ -67,6 +67,8 @@ The Admin Shell (the new Vue admin at `/apps/admin-shell/`) gets the same widget
 
 The xAPI module (`VirtoCommerce.Xapi`) is an optional dependency. Without it the module protects every password sign-in as described here and the Backoffice manages the user and organization modes, but the storefront can't show or change them: the GraphQL schema below is registered only when xAPI is installed. The package includes `VirtoCommerce.Xapi.Core.dll` and the assemblies it depends on (listed in `module.keep`), so the module loads without xAPI.
 
+The X-Frontend module (`VirtoCommerce.XFrontend`) is an optional dependency too: it lets the storefront find the plugin described in [Storefront widgets](#storefront-widgets).
+
 ## How it works
 
 ### Backoffice
@@ -110,6 +112,10 @@ With the xAPI module installed, the storefront reads and changes the modes over 
 A change, and the code request before it, is refused with `mfa_self_service_not_allowed` outside a `CustomerChoice` store, `mfa_locked_by_administrator` when the changed mode is `Required`, `mfa_organization_not_allowed` when the user lacks `xapi:my_organization:mfa:manage` or the organization isn't theirs, and `lockout_disabled` when the account has lockout disabled. A refused code request sends no code. A refused code returns the same error codes as the sign-in.
 
 The code doesn't protect the mode from whoever holds the session: they can change the email with `updatePersonalData` or `updateUser` and receive the next code at the new address. Against the profile API up to 3.1026.0, which keeps the confirmation on an email change, this was possible before. Against the current profile API, which resets the confirmation, it was closed in stores without email verification, where the new address can't be confirmed otherwise, and accepting codes at an unconfirmed email opens it again. Confirming the email change itself is covered by [VCST-6971](https://virtocommerce.atlassian.net/browse/VCST-6971).
+
+### Storefront widgets
+
+Customers change the modes in two storefront widgets: their own on Account > Security and the company's on Company > Info. The widgets are a storefront plugin in `src/VirtoCommerce.MFA.Web/StorefrontApp`: it ships in the module package and the storefront loads it at runtime. It needs a storefront with `@vc-frontend/core` 0.2.27 or a later 0.2 version, and `module_federation_enabled` on in its theme settings. Building the package needs Node 22 or 24 with corepack; `-p:SkipStorefrontPlugin=true` leaves the plugin out. See its [README](src/VirtoCommerce.MFA.Web/StorefrontApp/README.md).
 
 ### Backoffice and REST API
 

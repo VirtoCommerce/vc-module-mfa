@@ -1,0 +1,11 @@
+/*
+ * The plugin's Tailwind output, in the storefront's `plugins` cascade layer: below the storefront's own
+ * utilities, so the plugin's copy of .flex-col cannot override the storefront's lg:flex-row on its pages.
+ * `variants` must stay inside the layer, or Tailwind 3 appends md:, lg: and hover: rules after it, unlayered.
+ * No `@tailwind base`: the storefront already applies its reset.
+ */
+@layer plugins {
+  @tailwind components;
+  @tailwind utilities;
+  @tailwind variants;
+}
